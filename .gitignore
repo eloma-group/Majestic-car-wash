@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+_src/original.html
+_src/stripped.html
+_src/*.txt
