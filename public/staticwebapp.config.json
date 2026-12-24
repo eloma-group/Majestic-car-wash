@@ -1,0 +1,17 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "*.{css,js,mjs,json,png,jpg,jpeg,webp,svg,ico,woff2,mp4,txt,md}"]
+  },
+  "routes": [
+    { "route": "/index.html", "headers": { "Cache-Control": "no-cache, no-store, must-revalidate" } },
+    { "route": "/assets/*", "headers": { "Cache-Control": "public, max-age=2592000" } }
+  ],
+  "mimeTypes": {
+    ".woff2": "font/woff2",
+    ".mp4": "video/mp4"
+  },
+  "responseOverrides": {
+    "404": { "rewrite": "/index.html" }
+  }
+}
