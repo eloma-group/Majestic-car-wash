@@ -1,6 +1,6 @@
 /* ===== SITE LINKS — replace with Majestic1 Carwash's real details ===== */
 export const LINKS = {
-  whatsappNumber: '61400000000', // WhatsApp Business number, country code + number, no spaces or +
+  whatsappNumber: '61480002839', // WhatsApp Business number, country code + number, no spaces or +
   whatsappMessage: "Hi Majestic1 Carwash, I'd like to book a car wash.",
   facebook: 'https://www.facebook.com/',
   instagram: 'https://www.instagram.com/',

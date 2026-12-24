@@ -16,12 +16,28 @@ export default function Compare() {
   const [mode, setMode] = useState<'std' | 'vic'>('std');
   const [vi, setVi] = useState(0);
   const [hl, setHl] = useState<number | null>(null);
+  // mobile head-to-head view
+  const [pa, setPa] = useState(0);
+  const [pb, setPb] = useState(2);
+  const [diff, setDiff] = useState(false);
 
   // keep in sync with the price list's store tab
   useEffect(() => setMode(menuMode), [menuMode]);
 
   const S: (StdService | VicService)[] = mode === 'vic' ? VS : SS;
   const rows: Rows = (mode === 'vic' ? VROWS : SROWS).concat([['Timing', [['Approx. time', S.map(s => [3, s.d] as Cell)]]]]);
+
+  // reset the mobile pair when the store changes: first package vs the featured one
+  useEffect(() => {
+    const f = S.findIndex(s => (s as VicService).tag || s.id === 'top');
+    setPa(0);
+    setPb(f > 0 ? f : 1);
+  }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const a = Math.min(pa, S.length - 1), b = Math.min(pb, S.length - 1);
+  const same = (x: Cell, y: Cell) => JSON.stringify(x) === JSON.stringify(y);
+  const mrows = rows
+    .map(([g, rs]) => [g, diff ? rs.filter(([, v]) => !same(v[a], v[b])) : rs] as [string, [string, Cell[]][]])
+    .filter(([, rs]) => rs.length);
 
   const priceOf = (s: StdService | VicService) => {
     if (mode === 'vic') { const v = s as VicService; return v.ps ? '$' + v.ps[vi] : 'Quote'; }
@@ -71,6 +87,45 @@ export default function Compare() {
           <tfoot><tr><td>{mode === 'vic' ? 'Prices vary by vehicle size & condition.' : 'Prices at NSW & QLD stores.'}</td>{S.map((s, i) => <td key={s.id} {...c(i)} className={hlc(i)}><button onClick={() => book(s.id)}>Book</button></td>)}</tr></tfoot>
         </table></div>
         <p className="cmp-sw">Swipe the table sideways to see all packages →</p>
+
+        {/* MOBILE: pick two packages and compare them head to head */}
+        <div className="cm">
+          {([['Package 1', a, setPa], ['Package 2', b, setPb]] as const).map(([lab, cur, set], k) => (
+            <div className="cm-pick" key={lab}>
+              <span className="cm-pl"><i>{k + 1}</i>{lab}</span>
+              <div className="cm-chips">
+                {S.map((s, i) => <button key={s.id} type="button" className={(i === cur ? 'on' : '') + (i === (k ? a : b) ? ' other' : '') || undefined} onClick={() => set(i)}>{s.n}</button>)}
+              </div>
+            </div>
+          ))}
+          <div className="cm-head">
+            {[a, b].map((i, k) => {
+              const s = S[i];
+              const tag = (s as VicService).tag || (s.id === 'top' ? 'Popular' : '');
+              return <div key={k} className="cm-card"><span className="cm-n">{k + 1}</span>{tag ? <span className="tg">{tag}</span> : null}<b>{s.n}</b><span className="pp">{priceOf(s)}</span></div>;
+            })}
+          </div>
+          <label className="cm-diff"><input type="checkbox" checked={diff} onChange={e => setDiff(e.target.checked)} />Show differences only</label>
+          {mrows.map(([g, rs]) => (
+            <div className="cm-grp" key={g}>
+              <h6>{g}</h6>
+              {rs.map(([lab, vals]) => (
+                !vals[a] && !vals[b]
+                  ? <div className="cm-row none" key={lab}><span className="cm-l">{lab}</span><span className="cm-x">Not in either</span></div>
+                  : <div className={'cm-row' + (same(vals[a], vals[b]) ? '' : ' df')} key={lab}>
+                      <span className="cm-l">{lab}</span>
+                      <div className="cm-v"><CellView v={vals[a]} /></div>
+                      <div className="cm-v"><CellView v={vals[b]} /></div>
+                    </div>
+              ))}
+            </div>
+          ))}
+          {!mrows.length && <p className="cm-empty">These two packages include the same things.</p>}
+          <div className="cm-foot">
+            {[a, b].map((i, k) => <button key={k} type="button" className={'bt ' + (k ? 'r' : 'd')} onClick={() => book(S[i].id)}>Book {S[i].n}</button>)}
+          </div>
+          <p className="cm-note">{mode === 'vic' ? 'Prices vary by vehicle size & condition.' : 'Prices at NSW & QLD stores.'}</p>
+        </div>
       </div>
     </section>
   );
