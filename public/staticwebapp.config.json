@@ -1,12 +1,4 @@
 {
-  "navigationFallback": {
-    "rewrite": "/spa.html",
-    "exclude": [
-      "/api/*",
-      "/assets/*",
-      "*.{css,js,mjs,json,png,jpg,jpeg,webp,svg,ico,woff2,mp4,txt,md}"
-    ]
-  },
   "routes": [
     {
       "route": "/assets/*",

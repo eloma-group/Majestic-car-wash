@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import NotFoundPage from './NotFound';
 import { PageHero } from '../components/PageParts';
 import { POSTS, getPost } from '../data/blog';
 import { LINKS } from '../data/site';
@@ -7,7 +8,7 @@ import { WaIcon } from '../components/icons';
 export default function ArticlePage() {
   const { slug = '' } = useParams();
   const post = getPost(slug);
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <NotFoundPage />;
   const more = POSTS.filter(p => p.slug !== post.slug).slice(0, 5);
   return (
     <>
