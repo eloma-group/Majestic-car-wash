@@ -27,9 +27,9 @@ export function About() {
 }
 
 const PANELS = [
-  { img: IMGS.p_rinse, n: '01', from: 35, t: 'Wash', p: "Fast, thorough hand washes. Walk in with no booking and you're done in 20–30 minutes.", li: ['Express', 'Signature', 'Top Seller'] },
-  { img: IMGS.p_interior, n: '02', from: 130, t: 'Refresh', p: 'Bring back the gloss outside, or deep-clean the cabin with steam, stain removal and leather care.', li: ['Perfect Polish', 'Mini Detail', 'Interior Detail'] },
-  { img: IMGS.p_steam, n: '03', from: 300, t: 'Restore', p: 'Paint correction and full detailing that make it feel like the day you bought it. Allow 1–3 hours.', li: ['Paint Restoring', 'Detail Deluxe', 'Showroom'] },
+  { img: IMGS.p_rinse, n: '01', from: 35, t: 'Wash', p: "Fast, thorough hand washes. Walk in with no booking and you're done in 20–45 minutes.", li: ['Express Wash', 'Top Seller Wash', 'Hand Polish'] },
+  { img: IMGS.p_interior, n: '02', from: 149, t: 'Refresh', p: 'Bring back the gloss outside, or deep-clean the cabin with carpet extraction, shampoo and leather care.', li: ['Mini Detail', 'Interior Detail', 'Showroom Detail'] },
+  { img: IMGS.p_steam, n: '03', from: 329, t: 'Restore', p: 'Paint correction and long-term protection that make it feel like the day you bought it. Allow 3 hours to a full day.', li: ['Paint Protection', 'Ceramic Coating'] },
 ];
 
 export function Packages() {
@@ -50,7 +50,7 @@ export function Packages() {
 }
 
 export function Ceramic() {
-  const { pickVic } = useSite();
+  const { pickService } = useSite();
   return (
     <section className="gtq-s" id="ceramic">
       <div className="gq-im"><img className="ph" src={IMGS.p_bmw} alt="Gloss finish after ceramic coating" /><div className="gq-badge"><Shield /><div><b>Gtechniq</b><span>Registered partner<br />&amp; accredited technicians</span></div></div></div>
@@ -63,7 +63,7 @@ export function Ceramic() {
           <li><b>Coat</b><span>Panels prepped with an IPA wipe, then a 9H Gtechniq ceramic coating on paint and wheels.</span></li>
           <li><b>Guaranteed</b><span>Up to 5 years of protection. Register and check your coating guarantee on the Gtechniq Australia guarantee site.</span></li>
         </ol>
-        <div className="gq-acts"><a className="bt r" href="#book" id="gqBook" onClick={e => { e.preventDefault(); pickVic('v_ceramic'); }}>Book a ceramic quote</a><a className="bt w" href="https://www.guarantee.gtechniq.com.au/" target="_blank" rel="noopener">Gtechniq guarantee site ↗</a></div>
+        <div className="gq-acts"><a className="bt r" href="#book" id="gqBook" onClick={e => { e.preventDefault(); pickService('ceramic'); }}>Book a ceramic quote</a><a className="bt w" href="https://www.guarantee.gtechniq.com.au/" target="_blank" rel="noopener">Gtechniq guarantee site ↗</a></div>
         <p className="gq-note">Guarantee terms, including care and inspection requirements, are set by Gtechniq and vary by coating. Ask our team for details.</p>
       </div>
     </section>

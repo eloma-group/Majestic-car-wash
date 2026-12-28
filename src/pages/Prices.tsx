@@ -4,21 +4,21 @@ import { Cards, Facts, Head, PageHero, Split, WEB, useTitle } from '../component
 import { Membership } from '../sections/Simple';
 
 export default function PricesPage() {
-  useTitle('Prices', 'Majestic1 Carwash price list: hand washes from $35, detailing from $130 and full Showroom details. Prices for sedans, SUVs and 4WDs at NSW, QLD and Craigieburn VIC stores.');
+  useTitle('Prices', 'Majestic1 Carwash price list: hand washes from $35, detailing from $149 and full Showroom details from $350. One menu at every store, priced for sedans, SUVs and 4WDs.');
   return (
     <>
       <PageHero img={WEB('prices-hero')} crumb="Prices" n={['$35', 'Hand washes from']}
         title={<>Clear prices.<br /><b>No surprises.</b></>}
-        text="Choose your store and vehicle and the menu updates instantly. Tap any service to start a booking with it already selected." />
-      <Facts items={[['$35', 'Express wash'], ['$70', 'Top Seller wash'], ['$130+', 'Polish & detailing'], ['$450', 'Showroom detail']]} />
+        text="One menu at every store. Choose your vehicle and the prices update instantly. Tap any service to start a booking with it already selected." />
+      <Facts items={[['$35', 'Express wash'], ['$75', 'Top Seller wash'], ['$130+', 'Polish & detailing'], ['$350', 'Showroom detail']]} />
       <PricesSec />
 
       <section className="sec">
         <Head num="How pricing works" title={<>Good to<br /><b>know</b></>} text="A few simple rules so you know exactly what you'll pay before you arrive." />
         <Cards cols={4} items={[
-          { t: 'Vehicle size', p: 'Our washes and Mini Detail are priced by size: SUVs and wagons are $10 more, 4WDs and 7-seaters $20 more than a sedan.' },
-          { t: 'Flat-rate details', p: 'Polish and detailing packages are quoted for sedans. Larger vehicles and very heavy soiling cost extra, so ask our team for a quote.' },
-          { t: 'Craigieburn board', p: 'Our new Craigieburn store has its own menu with per-vehicle prices, Paint Protection, Gtechniq ceramic coating and premium upgrades.' },
+          { t: 'Vehicle size', p: 'Every service has three prices: sedan, SUV or wagon, and 4WD or 7-seater. Pick your vehicle on the menu to see yours.' },
+          { t: 'Same at every store', p: 'All our NSW, QLD and VIC stores use the same menu, so the price you see is the price you pay at any location.' },
+          { t: 'Premium upgrades', p: 'Add extras like headlight restoration, clay bar or leather conditioning to any service. Heavy mud, sand or pet hair is quoted by our team.' },
           { t: 'Ceramic coating', p: 'Priced by quote because it depends on vehicle size, paint condition and the correction needed. Available at select locations.' },
         ]} />
       </section>

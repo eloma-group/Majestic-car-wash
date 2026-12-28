@@ -17,8 +17,8 @@ const CERAMIC_FAQ: [string, string][] = [
 
 export default function CeramicPage() {
   useTitle('Gtechniq Ceramic Coating', 'Gtechniq ceramic coating applied by accredited technicians at Majestic1 Carwash. 9H protection on paint and wheels, up to 5 years, with full paint correction first.');
-  const { pickVic } = useSite();
-  const quote = (e: MouseEvent) => { e.preventDefault(); pickVic('v_ceramic'); };
+  const { pickService } = useSite();
+  const quote = (e: MouseEvent) => { e.preventDefault(); pickService('ceramic'); };
   return (
     <>
       <PageHero img={WEB('ceramic-hero')} crumb="Ceramic coating" n={['9H', 'Ceramic hardness']}

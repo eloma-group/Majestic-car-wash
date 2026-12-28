@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { IMGS, VEHICLES, VIC_UPG, waLink } from '../data/site';
+import { IMGS, UPGRADES, VEHICLES, waLink } from '../data/site';
 import { IWASH_MENU, IWASH_SITES, LATE_THURSDAY, auPhone, type IwashService } from '../data/iwash';
 import { WaIcon } from '../components/icons';
 import { getTracking } from '../lib/tracking';
@@ -16,7 +16,7 @@ const hhmm = (m: number) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
 function Summary({ B }: { B: BookingState }) {
   const s = B.svc!;
   const p = price(s, B);
-  const addT = B.adds.map(i => VIC_UPG[i]);
+  const addT = B.adds.map(i => UPGRADES[i]);
   const addSum = addT.reduce((a, u) => a + (u[1] || 0), 0);
   const quote = addT.some(u => !u[1]);
   const rows: [string, string][] = [['Service', s.n + ' · ' + VEHICLES[B.vi].name]];
@@ -98,7 +98,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
   const confirm = async () => {
     if (sending || !valid(4)) return;
     const ref = 'M1-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    const upgrades = B.adds.map(i => VIC_UPG[i][0]);
+    const upgrades = B.adds.map(i => UPGRADES[i][0]);
     const msg = `Hi Majestic1 Carwash, I'd like to book:\n${B.svc!.n} (${VEHICLES[B.vi].name})${upgrades.length ? '\nUpgrades: ' + upgrades.join(', ') : ''}\n${B.loc}\n${fmtD(B.date!)} at ${tlabel(B.time!)}\nName: ${B.fName.trim()}\nMobile: ${B.fPhone.trim()}\nRego: ${B.fRego.trim().toUpperCase()}\nRef: ${ref}`;
     setSending(true);
     setFailWa('');
@@ -186,7 +186,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
             ))}
           </div>
           <div className="bk-add" id={I('bkAdd')}><div className="bk-lbl">Premium upgrades (optional)</div><div className="chips" id={I('bkAddC')}>
-            {VIC_UPG.map((u, i) => {
+            {UPGRADES.map((u, i) => {
               const on = B.adds.includes(i);
               return <label key={u[0]} className={on ? 'on' : ''}><input type="checkbox" checked={on} onChange={e => setB(b => ({ adds: e.target.checked ? [...b.adds, i] : b.adds.filter(x => x !== i) }))} />{u[0]} <small>{u[1] ? 'from $' + u[1] : 'ask staff'}</small></label>;
             })}

@@ -1,63 +1,67 @@
 import { Packages as PackagesSec, HowItWorks } from '../sections/Simple';
 import Book from '../sections/Book';
 import { Facts, Head, PageHero, Split, WEB, useTitle } from '../components/PageParts';
-import { SV } from '../data/site';
+import { MENU, VEHICLES } from '../data/site';
 import { useSite } from '../SiteContext';
 
-const DETAIL: Record<string, { tag: string; label?: string; body: string[]; often: string; for: string }> = {
-  express: { tag: 'Hand wash · wheels cleaned · chamois dry', for: 'Drivers on the go', often: 'Every 1–2 weeks',
-    body: ['A quick, careful exterior hand wash and a far gentler alternative to brush machines. We hand wash with soft mitts and pH-balanced soap, clean the wheels and lift brake dust, then chamois-dry for a streak-free finish.', 'Mirrors, door frames and chrome get a final check before you drive away. Walk-ins are always welcome.'] },
-  signature: { tag: 'Express + full vacuum · windows · tyre shine', for: 'A tidy cabin, fast', often: 'Every 2 weeks',
-    body: ['The step up from Express. A microfibre hand wash of the panels, mirrors and handles, then a vacuum of carpets, mats and seats.', 'Glass is cleaned inside and out, tyres and rims are dressed, and the exterior gets a final inspection.'] },
-  top: { tag: 'Signature + bug, sand & mud removal · door jambs · wax', label: 'Popular', for: 'Our most popular all-rounder', often: 'Every 2–4 weeks',
-    body: ['Car-safe products loosen bugs, sand and mud from bumpers, mirrors and wheel wells. Door jambs, edges and seams are wiped clean.', 'It finishes with a protective wax that adds shine and helps guard against dirt, rain and UV. Ideal after a long highway run.'] },
-  mini: { tag: 'Signature + spray polish · interior dressing', for: 'Keeping it sharp between details', often: 'Every 2–4 weeks',
-    body: ['A fast in-between detail. A full Signature Wash, then a spray polish to boost gloss.', 'Interior dressing cleans, conditions and protects the dashboard and door panels, followed by a final check for streak-free glass and tyre shine.'] },
-  polish: { tag: 'Top Seller + clay treatment · tar removal · hand polish', for: 'Dull, tired paint', often: 'Every 4–6 months',
-    body: ['Turns dull paint glossy again. After a Top Seller Wash, a clay bar lifts embedded contaminants, brake dust and road grime, and tar spots are treated.', 'The paint is then hand polished to soften light swirls and oxidation, and sealed with a protective layer. Deeper scratches need our Paint Restoring package.'] },
-  interior: { tag: 'Steam-cleaned seats, mats & carpets · stain removal · leather', for: 'Spills, stains, pets and kids', often: 'Every 3–4 months',
-    body: ['A deep clean for the cabin. High-temperature steam lifts dust, bacteria and odours from seats, mats and carpets.', 'Fabric-safe treatments tackle spills, food marks and pet stains, and leather is cleaned and conditioned where fitted.'] },
-  paint: { tag: 'Top Seller + scratch removal · machine polish', for: 'Scratches, swirls & oxidation', often: 'Every 6–12 months',
-    body: ['Removes light-to-moderate scratches, oxidation and dullness. After a Top Seller Wash we work the paint with dual-action polishers and specialist compounds.', 'A machine polish brings back depth and gloss, and a protective sealant guards against UV, contaminants and humidity. Very deep scratches may need panel repair.'] },
-  deluxe: { tag: 'Perfect hand polish · interior detail · wheel polish', for: 'Full inside-and-out refresh', often: 'Every 6–8 months',
-    body: ['Full inside-and-out restoration: perfect hand polish and paint protection outside, a complete interior detail inside, and polished wheels.', 'Larger SUVs and 4WDs get deeper surface work, so allow extra time for bigger vehicles.'] },
-  showroom: { tag: 'Paint restoring · detail deluxe · engine clean', label: 'The works', for: 'Resale, events, or “new car” feel', often: 'Every 4–6 months',
-    body: ['Our flagship package. Full paint restoration for oxidation, swirls and scratches, the complete Detail Deluxe inside and out, and a careful engine-bay clean.', 'Engines are cleaned with gentle, water-controlled methods and safe degreasers to protect electrical and mechanical parts, then everything gets a final quality inspection.'] },
+const DETAIL: Record<string, { tag: string; body: string[]; often: string; for: string }> = {
+  express: { tag: 'Rinse · shampoo wash · wheels · windows · tyre shine', for: 'Drivers on the go', often: 'Every 1–2 weeks',
+    body: ['A quick, careful exterior hand wash and a far gentler alternative to brush machines. A high-pressure rinse and shampoo wash, then the wheels are cleaned and the exterior windows wiped.', 'Tyres are dressed with tyre shine before you drive away. Walk-ins are always welcome.'] },
+  top: { tag: 'Express + full vacuum · door jambs · interior glass · dash wipe', for: 'Our most popular all-rounder', often: 'Every 2–4 weeks',
+    body: ['Everything in the Express Wash, plus the inside. Mats, carpets, seats and the boot are vacuumed, and door and boot jambs are wiped clean.', 'Interior windows and mirrors are cleaned and the dashboard and console get a wipe-down. The everyday favourite.'] },
+  polish: { tag: 'Hybrid liquid polish · clay bar · tar & bug removal', for: 'Dull, tired paint', often: 'Every 4–6 months',
+    body: ['Turns dull paint glossy again. A clay bar lifts embedded contaminants, and tar, bugs and road grime are removed.', 'The paint is hand polished with a hybrid liquid polish and finished with a protective hand-applied layer and tyre shine.'] },
+  mini: { tag: 'Top Seller + foam wash · spray wax sealant · dash & trims', for: 'Keeping it sharp between details', often: 'Every 2–4 weeks',
+    body: ['A fast in-between detail. A full Top Seller Wash with a foam pre-wash, then a protective spray wax sealant for extra gloss.', 'The dashboard and door trims are cleaned and conditioned, and the mats get a deep clean.'] },
+  interior: { tag: 'Leather care · carpet extraction · seat shampoo · trims', for: 'Spills, stains, pets and kids', often: 'Every 3–4 months',
+    body: ['A deep clean for the cabin. Carpets are extracted and fabric seats shampooed to lift dirt, stains and odours.', 'Leather seats are cleaned and conditioned, and the dashboard, internal trims, console and door surfaces are detailed.'] },
+  showroom: { tag: 'Top Seller + polish & clay bar · full interior detail · wheels', for: 'Resale, events, or “new car” feel', often: 'Every 4–6 months',
+    body: ['Our complete inside-and-out detail. A Top Seller Wash with foam wash, a hybrid liquid polish and clay bar treatment for the paint.', 'Inside, a full interior detail. Outside, the wheels are detailed and exterior trims conditioned. Our best value package.'] },
+  paint: { tag: 'Clay bar · scratch & swirl reduction · compound polish · wheels', for: 'Scratches, swirls & oxidation', often: 'Every 6–12 months',
+    body: ['Brings back depth and gloss. After a clay bar treatment, scratches and swirl marks are reduced and the paint is spot-buffed where needed.', 'A hybrid compound polish restores the shine, and the alloy wheels are detailed. Very deep scratches may need panel repair.'] },
+  ceramic: { tag: 'Decontamination · paint correction · 9H Gtechniq coating', for: 'Long-term gloss & protection', often: 'Up to 5 years',
+    body: ['Applied by Gtechniq-accredited technicians. The car is foam washed, decontaminated and clay barred, then machine polished to correct the paint.', 'After an IPA panel wipe, a 9H ceramic coating goes on the paint and wheels for a hydrophobic, high-gloss finish. Priced by quote at select locations.'] },
 };
 
+const ITEMS = MENU.flatMap(g => g.items.map(s => ({ ...s, grp: g.short })));
+
 export default function PackagesPage() {
-  useTitle('Packages', 'Hand car wash and detailing packages from Majestic1 Carwash: Express, Signature, Top Seller, Mini Detail, Perfect Polish, Interior Detail, Paint Restoring, Detail Deluxe and Showroom.');
-  const { pickStd } = useSite();
+  useTitle('Packages', 'Hand car wash and detailing packages from Majestic1 Carwash: Express Wash, Top Seller Wash, Hand Polish, Mini Detail, Interior Detail, Showroom Detail, Paint Protection and Gtechniq ceramic coating.');
+  const { pickService } = useSite();
   return (
     <>
-      <PageHero img={WEB('packages-hero')} crumb="Packages" n={['09', 'Packages · 3 tiers']}
+      <PageHero img={WEB('packages-hero')} crumb="Packages" n={[String(ITEMS.length).padStart(2, '0'), 'Packages · 3 tiers']}
         title={<>Three ways<br />to <b>shine.</b></>}
-        text="From a 20-minute Express wash to a full Showroom detail. Every package builds on the one before it, so you only pay for what your car needs." />
+        text="From a 20-minute Express Wash to a full Showroom Detail and ceramic coating. Pick what your car needs, priced by vehicle size." />
       <Facts items={[['$35', 'Washes from'], ['20–30 min', 'Typical wash'], ['1–3 hrs', 'Detailing'], ['100%', 'Happiness guarantee']]} />
       <PackagesSec />
 
       <section className="sec" style={{ background: '#fff' }}>
-        <Head num="Every package, in detail" title={<>What's <b>included</b></>} text="Prices shown are for sedans at our NSW & QLD stores. Washes and Mini Detail cost $10 more for SUVs and $20 more for 4WDs and 7-seaters." />
+        <Head num="Every package, in detail" title={<>What's <b>included</b></>} text="One menu at every store. Prices are by vehicle size: sedan, SUV, and 4WD or 7-seater." />
         <div>
-          {SV.map((s, i) => {
+          {ITEMS.map((s, i) => {
             const d = DETAIL[s.id];
             return (
               <div className="pkg rv" key={s.id}>
-                <span className="pk-n">{String(i + 1).padStart(2, '0')} · {s.g}</span>
-                <div><h3 className="T">{s.n}{d.label && <em>{d.label}</em>}</h3><p className="pk-tag">{d.tag}</p></div>
+                <span className="pk-n">{String(i + 1).padStart(2, '0')} · {s.grp}</span>
+                <div><h3 className="T">{s.n}{s.tag && <em>{s.tag}</em>}</h3><p className="pk-tag">{d.tag}</p></div>
                 <div className="pk-body">{d.body.map(p => <p key={p}>{p}</p>)}
                   <div className="pk-meta"><span>Time<b>{s.d}</b></span><span>Best for<b>{d.for}</b></span><span>How often<b>{d.often}</b></span></div></div>
-                <div className="pk-p"><small>{s.k ? 'Sedan from' : 'Sedan'}</small><b>${s.p}</b><span>{s.k ? 'SUV $' + (s.p + 10) + ' · 4WD $' + (s.p + 20) : 'Larger vehicles cost extra'}</span><button className="bt d" onClick={() => pickStd(s.id)}>Book {s.n}</button></div>
+                <div className="pk-p">
+                  {s.ps
+                    ? <><small>{VEHICLES[0].label}</small><b>${s.ps[0]}</b><span>{VEHICLES[1].label} ${s.ps[1]} · 4WD ${s.ps[2]}</span></>
+                    : <><small>Price</small><b>Quote</b><span>Select locations</span></>}
+                  <button className="bt d" onClick={() => pickService(s.id)}>{s.ps ? 'Book ' + s.n : 'Get a quote'}</button>
+                </div>
               </div>
             );
           })}
         </div>
-        <p className="pg-note">Craigieburn (VIC) has its own price board, including Paint Protection and Gtechniq ceramic coating. See the Craigieburn tab on our <a href="#prices" style={{ color: 'var(--red)' }}>prices page</a>.</p>
       </section>
 
       <Split img={WEB('packages-restore')} alt="Machine polishing a bonnet" num="Add-ons" title={<>Make it<br /><b>yours</b></>} dark>
-        <p>Need something extra? Ask our team about engine-bay cleaning, headlight restoration, leather conditioning, deep mat cleaning, pet hair removal and heavy mud or sand extraction.</p>
-        <p>At Craigieburn, premium upgrades can be added to any service when you book online.</p>
+        <p>Need something extra? Add headlight restoration, a machine cut &amp; polish, leather conditioning, deep seat or mat cleaning, pet hair removal or heavy mud and sand extraction.</p>
+        <p>Premium upgrades can be added to any service when you book online.</p>
         <a href="#prices" className="bt w">See prices</a>
       </Split>
       <HowItWorks />

@@ -1,4 +1,4 @@
-import { SV, VIC, type StdService, type VicService } from './site';
+import { ALL_SERVICES, type Service } from './site';
 
 /** Cell value: 1 = included, 0 = not included, [4, note] = partial, [2, note] = included with note, [3, text] = plain text */
 export type Cell = 0 | 1 | [2 | 3 | 4, string];
@@ -8,11 +8,9 @@ const Y = 1 as const;
 const P = (n: string): Cell => [4, n];
 const N = (n: string): Cell => [2, n];
 
-// Craigieburn (from the store price board)
-export const VS: VicService[] = ['v_express', 'v_top', 'v_polish', 'v_mini', 'v_interior', 'v_showroom', 'v_paint', 'v_ceramic'].map(
-  id => VIC.flatMap(g => g.items).find(s => s.id === id)!,
-);
-export const VROWS: Rows = [
+// Columns follow the price list order: express, top, polish, mini, interior, showroom, paint, ceramic
+export const SERVICES: Service[] = ALL_SERVICES;
+export const ROWS: Rows = [
   ['Exterior', [
     ['High-pressure rinse & shampoo wash', [Y, Y, 0, Y, 0, Y, 0, N('Foam wash')]],
     ['Foam wash', [0, 0, 0, Y, 0, Y, 0, Y]],
@@ -40,19 +38,3 @@ export const VROWS: Rows = [
     ['Hydrophobic gloss protection', [0, 0, 0, 0, 0, 0, 0, N('Up to 5 years')]]]],
 ];
 
-// NSW & QLD (from the current website's package descriptions)
-export const SS: StdService[] = SV; // express,signature,top,mini,polish,interior,paint,deluxe,showroom
-const F = { E: ['wash', 'wheels', 'chamois'], S: ['vac', 'win', 'tyre'], T: ['bugs', 'jambs', 'wax'] };
-const inc: Record<string, string[]> = { express: [...F.E], signature: [...F.E, ...F.S], top: [...F.E, ...F.S, ...F.T] };
-inc.mini = [...inc.signature, 'spray', 'dress'];
-inc.polish = [...inc.top, 'clay', 'tar', 'hpolish'];
-inc.interior = [...inc.signature, 'steam', 'stain', 'leather'];
-inc.paint = [...inc.top, 'scratch', 'mpolish'];
-inc.deluxe = [...new Set([...inc.polish, ...inc.interior, 'wpolish'])];
-inc.showroom = [...new Set([...inc.paint, ...inc.deluxe, 'engine'])];
-const SR: [string, [string, string][]][] = [
-  ['Exterior', [['Hand wash', 'wash'], ['Wheels cleaned', 'wheels'], ['Chamois dry', 'chamois'], ['Tyre shine', 'tyre'], ['Bug, sand & mud removal', 'bugs'], ['Wax', 'wax']]],
-  ['Interior', [['Vacuum', 'vac'], ['Windows cleaned', 'win'], ['Door jambs', 'jambs'], ['Interior dressing', 'dress'], ['Steam-cleaned seats, mats & carpets', 'steam'], ['Stain removal', 'stain'], ['Leather conditioning', 'leather']]],
-  ['Paint & detailing', [['Spray polish', 'spray'], ['Clay bar treatment', 'clay'], ['Tar removal', 'tar'], ['Hand polish', 'hpolish'], ['Scratch removal', 'scratch'], ['Machine polish', 'mpolish'], ['Wheel polish', 'wpolish'], ['Engine clean', 'engine']]],
-];
-export const SROWS: Rows = SR.map(([g, rs]) => [g, rs.map(([lab, k]) => [lab, SS.map(s => (inc[s.id].includes(k) ? Y : 0) as Cell)] as [string, Cell[]])]);

@@ -85,8 +85,8 @@ export const locHours = (l: Loc) => (l.isNew ? 'New store · call for details' :
 export const locAddr = (l: Loc) => (l.address ? l.address + (l.note ? ' · ' + l.note : '') : l.isNew ? 'Craigieburn, VIC · address coming soon' : 'Call for directions');
 export const mapHref = (l: Loc) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Majestic1 Carwash ' + l.address)}`;
 
-// ===== CRAIGIEBURN (VIC) PRICE BOARD =====
-export interface VicService {
+// ===== PRICE LIST (Dec 2026 menu, same at every store) =====
+export interface Service {
   id: string;
   n: string;
   tag?: string;
@@ -96,57 +96,28 @@ export interface VicService {
   m: number;
   inc: string[];
 }
-export interface VicGroup { g: string; items: VicService[] }
-export const VIC: VicGroup[] = [
-  { g: 'Wash & shine', items: [
-    { id: 'v_express', n: 'Express Wash', ps: [35, 45, 55], d: '20–30 min', m: 30, inc: ['High-pressure rinse', 'Shampoo wash', 'Exterior windows cleaned', 'Wheel wash', 'Apply tyre shine'] },
-    { id: 'v_top', n: 'Top Seller Wash', tag: 'Most popular', ps: [75, 85, 95], d: '30–45 min', m: 45, inc: ['Express wash', 'Vacuum interior mats & carpet', 'Vacuum seats & boot', 'Clean door & boot jambs', 'Interior windows & mirrors cleaned', 'Dashboard & console wipe only'] },
-    { id: 'v_polish', n: 'Hand Polish', ps: [130, 145, 165], d: 'About 1.5 hrs', m: 90, inc: ['Hybrid liquid polish', 'Clay bar treatment', 'Remove contaminants, tar & bugs', 'Apply tyre shine', 'Protective hand-applied finish'] }] },
-  { g: 'The ultimate premium detail', items: [
-    { id: 'v_mini', n: 'Mini Detail', ps: [149, 159, 169], d: 'About 1 hr', m: 60, inc: ['Top Seller Wash + foam wash', 'Protective spray wax sealant', 'Condition dashboard & door trims', 'Deep clean mats only'] },
-    { id: 'v_interior', n: 'Interior Detail', ps: [239, 269, 299], d: 'About 2 hrs', m: 120, inc: ['Clean & condition leather seats', 'Carpet extraction & fabric seat shampoo', 'Clean & condition dashboard & internal trims', 'Console & door surfaces detailed'] },
-    { id: 'v_showroom', n: 'Showroom Detail', tag: 'Best value', ps: [350, 400, 450], d: '3+ hrs', m: 180, inc: ['Top Seller Wash + foam wash', 'Hybrid liquid polish & clay bar treatment', 'Full interior detail', 'Wheel detailing included', 'Condition exterior trims'] }] },
-  { g: 'Protect', items: [
-    { id: 'v_paint', n: 'Paint Protection', ps: [329, 359, 399], d: 'About 3 hrs', m: 180, inc: ['Clay bar treatment', 'Scratch & swirl mark reduction', 'Spot buffing (as required)', 'Hybrid compound polish', 'Alloy wheel detailing'] },
-    { id: 'v_ceramic', n: 'Ceramic Coating', ps: null, gtq: 1, d: 'Full day · by quote', m: 240, inc: ['Foam wash, decontamination & clay bar', 'Machine polishing & paint correction', 'Panel prep wipe (IPA)', '9H ceramic coating on paint & wheels', 'Long-lasting gloss & hydrophobic shield', 'Up to 5 years of protection'] }] },
+export interface ServiceGroup { g: string; short: 'Wash' | 'Detail' | 'Protect'; items: Service[] }
+export const MENU: ServiceGroup[] = [
+  { g: 'Wash & shine', short: 'Wash', items: [
+    { id: 'express', n: 'Express Wash', ps: [35, 45, 55], d: '20–30 min', m: 30, inc: ['High-pressure rinse', 'Shampoo wash', 'Exterior windows cleaned', 'Wheel wash', 'Apply tyre shine'] },
+    { id: 'top', n: 'Top Seller Wash', tag: 'Most popular', ps: [75, 85, 95], d: '30–45 min', m: 45, inc: ['Express wash', 'Vacuum interior mats & carpet', 'Vacuum seats & boot', 'Clean door & boot jambs', 'Interior windows & mirrors cleaned', 'Dashboard & console wipe only'] },
+    { id: 'polish', n: 'Hand Polish', ps: [130, 145, 160], d: 'About 1.5 hrs', m: 90, inc: ['Hybrid liquid polish', 'Clay bar treatment', 'Remove contaminants, tar & bugs', 'Apply tyre shine', 'Protective hand-applied finish'] }] },
+  { g: 'The ultimate premium detail', short: 'Detail', items: [
+    { id: 'mini', n: 'Mini Detail', ps: [149, 159, 169], d: 'About 1 hr', m: 60, inc: ['Top Seller Wash + foam wash', 'Protective spray wax sealant', 'Condition dashboard & door trims', 'Deep clean mats only'] },
+    { id: 'interior', n: 'Interior Detail', ps: [239, 269, 299], d: 'About 2 hrs', m: 120, inc: ['Clean & condition leather seats', 'Carpet extraction & fabric seat shampoo', 'Clean & condition dashboard & internal trims', 'Console & door surfaces detailed'] },
+    { id: 'showroom', n: 'Showroom Detail', tag: 'Best value', ps: [350, 400, 450], d: '3+ hrs', m: 180, inc: ['Top Seller Wash + foam wash', 'Hybrid liquid polish & clay bar treatment', 'Full interior detail', 'Wheel detailing included', 'Condition exterior trims'] }] },
+  { g: 'Protect', short: 'Protect', items: [
+    { id: 'paint', n: 'Paint Protection', ps: [329, 359, 399], d: 'About 3 hrs', m: 180, inc: ['Clay bar treatment', 'Scratch & swirl mark reduction', 'Spot buffing (as required)', 'Hybrid compound polish', 'Alloy wheel detailing'] },
+    { id: 'ceramic', n: 'Ceramic Coating', ps: null, gtq: 1, d: 'Full day · by quote', m: 240, inc: ['Foam wash, decontamination & clay bar', 'Machine polishing & paint correction', 'Panel prep wipe (IPA)', '9H ceramic coating on paint & wheels', 'Long-lasting gloss & hydrophobic shield', 'Up to 5 years of protection'] }] },
 ];
-export const VIC_UPG: [string, number | null][] = [['Headlight restoration', 60], ['Machine cut & polish', 199], ['Clay bar treatment', 59], ['Seat or mat deep clean (each)', 40], ['Leather conditioning', 75], ['Hand wax & clay bar', 55], ['Wheel detail (each)', 25], ['Mud removal (heavy soiling)', null], ['Sand extraction / pet hair removal', null]];
-
-// ===== NSW & QLD SERVICES (packages / compare; online booking uses data/iwash.ts) =====
-export interface StdService { id: string; n: string; g: string; p: number; k?: number; d: string; m: number }
-export const SV: StdService[] = [
-  { id: 'express', n: 'Express', g: 'Wash', p: 35, k: 1, d: '20–30 min', m: 30 },
-  { id: 'signature', n: 'Signature', g: 'Wash', p: 55, k: 1, d: '20–30 min', m: 30 },
-  { id: 'top', n: 'Top Seller', g: 'Wash', p: 70, k: 1, d: '30–45 min', m: 45 },
-  { id: 'mini', n: 'Mini Detail', g: 'Detail', p: 150, k: 1, d: 'About 1 hr', m: 60 },
-  { id: 'polish', n: 'Perfect Polish', g: 'Detail', p: 130, d: 'About 1.5 hrs', m: 90 },
-  { id: 'interior', n: 'Interior Detail', g: 'Detail', p: 250, d: 'About 2 hrs', m: 120 },
-  { id: 'paint', n: 'Paint Restoring', g: 'Detail', p: 300, d: 'About 3 hrs', m: 180 },
-  { id: 'deluxe', n: 'Detail Deluxe', g: 'Detail', p: 320, d: 'About 3 hrs', m: 180 },
-  { id: 'showroom', n: 'Showroom', g: 'Detail', p: 450, d: '3+ hrs', m: 180 },
-];
-
-// NSW & QLD price list (homepage menu)
-export interface MenuItem { n: string; tag?: string; base?: number; price: string; d: string }
-export const STD_MENU: { g: string; items: MenuItem[] }[] = [
-  { g: 'Hand washes', items: [
-    { n: 'Express', base: 35, price: '$35', d: 'Hand wash, wheels cleaned, chamois dry' },
-    { n: 'Signature', base: 55, price: '$55', d: 'Express + full vacuum, windows, tyre shine' },
-    { n: 'Top Seller', tag: 'Popular', base: 70, price: '$70', d: 'Signature + bug, sand & mud removal, door jambs, wax' },
-    { n: 'Mini Detail', base: 150, price: '$150', d: 'Signature + spray polish, interior dressing' }] },
-  { g: 'Polish & detailing', items: [
-    { n: 'Perfect Polish', price: '$130', d: 'Top Seller + clay treatment, tar removal, hand polish' },
-    { n: 'Interior Detail', price: '$250', d: 'Steam-cleaned seats, mats & carpets, stain removal, leather conditioning' },
-    { n: 'Paint Restoring', price: '$300', d: 'Top Seller + scratch removal, machine polish' },
-    { n: 'Detail Deluxe', price: '$320', d: 'Perfect hand polish, interior detail, wheel polish' },
-    { n: 'Showroom', tag: 'The works', price: '$450', d: 'Paint restoring, detail deluxe, engine clean' }] },
-];
+export const UPGRADES: [string, number | null][] = [['Headlight restoration', 60], ['Machine cut & polish', 199], ['Clay bar treatment', 59], ['Seat or mat deep clean (each)', 40], ['Leather conditioning', 75], ['Hand wax & clay bar', 55], ['Wheel detail (each)', 25], ['Mud removal (heavy soiling)', null], ['Sand extraction / pet hair removal', null]];
 
 export const VEHICLES = [
-  { label: 'Sedan', add: 0, name: 'Sedan / Hatch' },
-  { label: 'SUV', add: 10, name: 'SUV / Wagon' },
-  { label: '4WD / 7-Seater', add: 20, name: '4WD / 7-Seater' },
+  { label: 'Sedan', name: 'Sedan / Hatch' },
+  { label: 'SUV', name: 'SUV / Wagon' },
+  { label: '4WD / 7-Seater', name: '4WD / 7-Seater' },
 ];
+export const ALL_SERVICES: Service[] = MENU.flatMap(g => g.items);
 
 export const REVIEWS = [
   { q: 'I was really impressed with this car wash.', who: 'Renu Pandey', av: 'RP' },

@@ -1,3 +1,5 @@
+import { MENU } from './site';
+
 /* ===== iWASH (Imagatec) booking data =====
  * Bookings are sent to iWASH through /api/booking (api/src/functions/booking.js).
  * Site names and product keys must match iWASH exactly; they are copied from the
@@ -41,30 +43,29 @@ export interface IwashService {
   n: string;
   g: 'Wash' | 'Detail' | 'Protect';
   tag?: string;
-  /** iWASH ProductKey per vehicle: [Sedan, SUV (Wagon), 4WD / 7-Seater (4WD/Van)] */
   keys: [string, string, string];
   ps: [number, number, number];
   d: string;
   m: number; // minutes
 }
 
-/** Bookable services (iWASH product keys and prices from the live booking form) */
-export const IWASH_MENU: IwashService[] = [
-  { id: 'express', n: 'Express Wash', g: 'Wash', keys: ['2420', '2421', '2422'], ps: [35, 45, 55], d: '20–30 min', m: 30 },
-  { id: 'top', n: 'Top Seller Wash', g: 'Wash', tag: 'Most popular', keys: ['2391', '2392', '2426'], ps: [75, 85, 95], d: '30–45 min', m: 45 },
-  { id: 'polish', n: 'Hand Polish', g: 'Detail', keys: ['2403', '2403', '2403'], ps: [130, 145, 160], d: 'About 1.5 hrs', m: 90 },
-  { id: 'mini', n: 'Mini Detail', g: 'Detail', keys: ['2412', '2413', '912'], ps: [149, 159, 169], d: 'About 1 hr', m: 60 },
-  { id: 'interior', n: 'Interior Detail', g: 'Detail', keys: ['2401', '2401', '2401'], ps: [239, 269, 299], d: 'About 2 hrs', m: 120 },
-  { id: 'showroom', n: 'Showroom Detail', g: 'Detail', tag: 'Best value', keys: ['2404', '2404', '2404'], ps: [350, 400, 450], d: '3+ hrs', m: 180 },
-  { id: 'paint', n: 'Paint Protection', g: 'Protect', keys: ['2402', '2402', '2402'], ps: [329, 359, 399], d: 'About 3 hrs', m: 180 },
-];
-
-/** Price-list / compare ids (NSW & QLD and Craigieburn boards) -> bookable iWASH service id */
-const TO_IWASH: Record<string, string> = {
-  express: 'express', top: 'top', mini: 'mini', polish: 'polish', interior: 'interior', paint: 'paint', showroom: 'showroom',
-  v_express: 'express', v_top: 'top', v_polish: 'polish', v_mini: 'mini', v_interior: 'interior', v_showroom: 'showroom', v_paint: 'paint',
+/** iWASH ProductKey per service and vehicle [Sedan, SUV (Wagon), 4WD / 7-Seater (4WD/Van)] */
+const KEYS: Record<string, [string, string, string]> = {
+  express: ['2420', '2421', '2422'],
+  top: ['2391', '2392', '2426'],
+  polish: ['2403', '2403', '2403'],
+  mini: ['2412', '2413', '912'],
+  interior: ['2401', '2401', '2401'],
+  showroom: ['2404', '2404', '2404'],
+  paint: ['2402', '2402', '2402'],
 };
-export const iwashServiceFor = (id: string) => IWASH_MENU.find(s => s.id === TO_IWASH[id]) ?? null;
+
+/** Bookable services: the price list (data/site.ts MENU) items that have iWASH product keys */
+export const IWASH_MENU: IwashService[] = MENU.flatMap(g => g.items
+  .filter(s => KEYS[s.id] && s.ps)
+  .map(s => ({ id: s.id, n: s.n, g: g.short, tag: s.tag, keys: KEYS[s.id], ps: s.ps as [number, number, number], d: s.d, m: s.m })));
+
+export const iwashServiceFor = (id: string) => IWASH_MENU.find(s => s.id === id) ?? null;
 
 /** Australian phone number -> +61XXXXXXXXX, or '' if it isn't one */
 export function auPhone(raw: string): string {

@@ -56,7 +56,7 @@ function Enquiry() {
 }
 
 export default function Locations({ showSpot = true, showEnquiry = true }: { showSpot?: boolean; showEnquiry?: boolean }) {
-  const { near, locate, setBookLoc, setMenuMode } = useSite();
+  const { near, locate, setBookLoc } = useSite();
   const [filt, setFilt] = useState('all');
   useEffect(() => { if (near.stamp) setFilt('all'); }, [near.stamp]);
 
@@ -72,7 +72,7 @@ export default function Locations({ showSpot = true, showEnquiry = true }: { sho
           <div className="spot-im"><img className="ph" src={IMGS.craigieburnStore} alt="The new Majestic1 Carwash in Craigieburn" /><span className="spot-tag">New store</span></div>
           <div className="spot-tx"><span className="num">Craigieburn, VIC</span><h3 className="T">New to <b>Melbourne's north</b></h3>
             <p>Our first Victorian store brings the full Majestic1 Carwash range to Craigieburn: hand washes, premium detailing, paint protection and Gtechniq ceramic coating.</p>
-            <div className="spot-acts"><a className="bt r" href="tel:+61480002839">Call 0480 002 839</a><a className="bt d" href="#prices" id="spotPrices" onClick={() => setMenuMode('vic')}>Craigieburn prices</a></div></div>
+            <div className="spot-acts"><a className="bt r" href="tel:+61480002839">Call 0480 002 839</a><a className="bt d" href="#prices" id="spotPrices">See prices</a></div></div>
         </div>
       )}
       <div className="near-bar"><button className={'bt r near-btn' + (near.loading ? ' ld' : '')} id="nearBtn" type="button" onClick={locate}><Pin />Find my nearest</button><span className="near-msg" id="nearMsg">{near.msg}</span></div>

@@ -29,9 +29,7 @@ export interface NearState {
 }
 
 interface Ctx {
-  // price list store tab + vehicle (shared with compare / booking)
-  menuMode: 'std' | 'vic';
-  setMenuMode: (m: 'std' | 'vic') => void;
+  // price list vehicle (shared with compare / booking)
   priceVi: number;
   setPriceVi: (i: number) => void;
   // booking
@@ -44,10 +42,8 @@ interface Ctx {
   bookOpen: boolean;
   openBook: () => void;
   closeBook: () => void;
-  /** Same as clicking a Craigieburn price-list item */
-  pickVic: (id: string, vi?: number) => void;
-  /** Same as clicking a NSW & QLD price-list item */
-  pickStd: (id: string) => void;
+  /** Opens the booking popup with this price-list service selected (ceramic -> WhatsApp quote) */
+  pickService: (id: string, vi?: number) => void;
   // nearest store
   near: NearState;
   locate: () => void;
@@ -66,7 +62,6 @@ const dist = (a: number, b: number, c: number, d: number) => {
 };
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const [menuMode, setMenuMode] = useState<'std' | 'vic'>('std');
   const [priceVi, setPriceVi] = useState(0);
   const [B, setBState] = useState<BookingState>(emptyBooking);
   const bRef = useRef(B);
@@ -111,20 +106,15 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
   const scrollToBook = openBook;
 
-  const pickVic = useCallback((id: string, vi?: number) => {
+  const pickService = useCallback((id: string, vi?: number) => {
     // Ceramic coating is quoted by the team, not booked in iWASH
-    if (id === 'v_ceramic') {
+    if (id === 'ceramic') {
       window.open(waLink("Hi Majestic1 Carwash, I'd like a quote for Gtechniq ceramic coating."), '_blank', 'noopener');
       return;
     }
     setB({ svc: iwashServiceFor(id), vi: vi ?? priceVi, time: null, step: 1 });
     scrollToBook();
   }, [priceVi, setB, scrollToBook]);
-
-  const pickStd = useCallback((id: string) => {
-    setB({ svc: iwashServiceFor(id), time: null, step: 1 });
-    scrollToBook();
-  }, [setB, scrollToBook]);
 
   const apply = useCallback((lat: number, lng: number) => {
     const ds = LOCATIONS.map(l => ({ l, k: dist(lat, lng, l.lat, l.lng) })).sort((a, b) => a.k - b.k);
@@ -152,8 +142,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   (window as unknown as { M1_nearest: typeof apply }).M1_nearest = apply;
 
   const value = useMemo<Ctx>(() => ({
-    menuMode, setMenuMode, priceVi, setPriceVi, B, setB, setBookLoc, bookStep, scrollToBook, bookOpen, openBook, closeBook, pickVic, pickStd, near, locate,
-  }), [menuMode, priceVi, B, setB, setBookLoc, bookStep, scrollToBook, bookOpen, openBook, closeBook, pickVic, pickStd, near, locate]);
+    priceVi, setPriceVi, B, setB, setBookLoc, bookStep, scrollToBook, bookOpen, openBook, closeBook, pickService, near, locate,
+  }), [priceVi, B, setB, setBookLoc, bookStep, scrollToBook, bookOpen, openBook, closeBook, pickService, near, locate]);
 
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
 }
