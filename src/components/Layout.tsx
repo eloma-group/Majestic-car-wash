@@ -65,7 +65,7 @@ function Sidebar() {
         <a href="#ceramic" className="sb-gq" onClick={close}><Shield sw={3} sw2={4} /><div><b>Gtechniq</b><span>Registered partner &amp;<br />accredited technicians</span></div></a>
         <a href="#book" className="bt" onClick={close}>Book a wash</a>
         <a className="wa-side" href={LINKS.whatsapp} target="_blank" rel="noopener"><WaIcon />WhatsApp us</a>
-        <div className="meta"><b>Open 7 days</b>8am – 5pm<br />10 locations · NSW, QLD &amp; VIC</div>
+        <div className="meta"><b>Open 7 days</b>8am – 5pm<br />8 locations · NSW, QLD &amp; VIC</div>
         <Social />
       </div>
       <button className="burger" id="burger" aria-label="Menu" onClick={() => setOpen(o => !o)}><i></i><i></i><i></i></button>

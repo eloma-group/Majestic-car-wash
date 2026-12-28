@@ -37,7 +37,7 @@ export default function Hero() {
       <div className="hc">
         <div className="k">Hand car wash &amp; detailing</div>
         <h1 className="T">The <b>Majestic</b><br />finish.</h1>
-        <p>Washed by hand, never by brushes. Drive in while you shop and drive out gleaming, at 10 locations across NSW, QLD and VIC.</p>
+        <p>Washed by hand, never by brushes. Drive in while you shop and drive out gleaming, at 8 locations across NSW, QLD and VIC.</p>
         <div className="row"><a href="#book" className="bt r">Book a wash</a><a href={LINKS.whatsapp} target="_blank" rel="noopener" className="bt wab"><WaIcon />WhatsApp</a><a href="#prices" className="bt w">See prices</a></div>
         <a href="#locations" className="hero-near" id="heroNear" onClick={e => {
           e.preventDefault();

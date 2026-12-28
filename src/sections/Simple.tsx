@@ -76,7 +76,7 @@ export function Band() {
       <div className="rv"><b>5,000+</b><span>Happy customers</span></div>
       <div className="rv"><b>20–30</b><span>Minute wash</span></div>
       <div className="rv"><b>50+</b><span>Technicians</span></div>
-      <div className="rv"><b>10</b><span>Locations</span></div>
+      <div className="rv"><b>8</b><span>Locations</span></div>
     </div>
   );
 }

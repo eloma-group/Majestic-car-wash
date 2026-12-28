@@ -2,13 +2,13 @@ import { About as AboutSec, Band, HowItWorks, Membership } from '../sections/Sim
 import { Cards, Cta, Facts, Head, NumList, PageHero, Split, WEB, useTitle } from '../components/PageParts';
 
 export default function AboutPage() {
-  useTitle('About Us', 'Majestic1 Carwash hand washes and details every car by hand, with 50+ trained technicians across 10 locations in NSW, QLD and VIC.');
+  useTitle('About Us', 'Majestic1 Carwash hand washes and details every car by hand, with 50+ trained technicians across 8 locations in NSW, QLD and VIC.');
   return (
     <>
-      <PageHero img={WEB('about-hero')} crumb="About us" n={['10', 'Locations · 3 states']}
+      <PageHero img={WEB('about-hero')} crumb="About us" n={['08', 'Locations · 3 states']}
         title={<>Washed by <b>hand.</b><br />Every time.</>}
         text="Majestic1 Carwash brings careful, hand-finished car care to shopping centres across NSW, QLD and VIC, so you can look after your car while you get on with your day." />
-      <Facts items={[['5,000+', 'Happy customers'], ['50+', 'Trained technicians'], ['10', 'Locations'], ['7 days', 'Open 8am – 5pm']]} />
+      <Facts items={[['5,000+', 'Happy customers'], ['50+', 'Trained technicians'], ['8', 'Locations'], ['7 days', 'Open 8am – 5pm']]} />
       <AboutSec />
 
       <Split img={WEB('about-team')} alt="Detailer hand washing a car" num="Our story" title={<>The royal<br /><b>treatment</b></>}>
@@ -50,7 +50,7 @@ export default function AboutPage() {
       <Band />
       <HowItWorks />
       <Membership />
-      <Cta img={WEB('packages-hero')} title={<>Come and see<br />the <b>difference</b></>} text="Walk in at any of our 10 stores, or book ahead for detailing. We'll take it from there." />
+      <Cta img={WEB('packages-hero')} title={<>Come and see<br />the <b>difference</b></>} text="Walk in at any of our 8 stores, or book ahead for detailing. We'll take it from there." />
     </>
   );
 }

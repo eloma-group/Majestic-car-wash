@@ -10,12 +10,10 @@ const ABOUT: Record<string, { centre?: string; p: string }> = {
   'Salamander Bay': { p: 'Serving Port Stephens and the Tomaree Peninsula. Full washes take around 25–40 minutes, Express washes can be booked ahead online, and luxury detailing is available.' },
   Greenhills: { centre: 'Stockland Green Hills', p: 'Find us in both the rooftop and ground carparks at Stockland Green Hills, East Maitland. Open late until 7pm on Thursdays for late-night shopping.' },
   Forster: { centre: 'Stockland Forster, next to Bunnings', p: 'Coastal humidity, sand and salt air are tough on paint, so regular washes and protection matter here. We happily take 4WDs and larger vehicles.' },
-  Orange: { p: 'Looking after cars across the Central West. Walk-ins and same-day appointments are available, and most washes take 20–35 minutes.' },
   Dubbo: { p: 'Enter via Bultje Street. Most packages take around 30 minutes, with online booking and full detailing available for long-distance and highway cars.' },
   'Goulburn Square': { centre: 'Goulburn Square', p: 'On Auburn Street, one of Goulburn’s main streets, and a natural stop on the Sydney–Canberra run. Ideal for clearing bugs and road grime mid-trip.' },
   Bundaberg: { p: 'Strong sun, humidity and coastal air make regular care important. Most services take 25–30 minutes, and you can book online.' },
   'Hervey Bay': { centre: 'Stockland Hervey Bay', p: 'Sedans, SUVs and utes all welcome. A standard wash takes around 25–30 minutes, so it fits neatly into your shopping trip.' },
-  Carseldine: { p: 'Serving Brisbane’s northern suburbs. Call the store for directions and to check availability for detailing.' },
 };
 
 function Store({ l, onMap }: { l: Loc; onMap: (l: Loc) => void }) {
@@ -43,7 +41,7 @@ function Store({ l, onMap }: { l: Loc; onMap: (l: Loc) => void }) {
 }
 
 export default function LocationsPage() {
-  useTitle('Locations', 'Majestic1 Carwash locations: Salamander Bay, East Maitland (Greenhills), Forster, Orange, Dubbo, Goulburn, Bundaberg, Hervey Bay, Carseldine and Craigieburn. Open 7 days.');
+  useTitle('Locations', 'Majestic1 Carwash locations: Salamander Bay, East Maitland (Greenhills), Forster, Dubbo, Goulburn, Bundaberg, Hervey Bay and Craigieburn. Open 7 days.');
   const [map, setMap] = useState<Loc>(LOCATIONS[1]);
   const showMap = (l: Loc) => {
     setMap(l);
@@ -52,10 +50,10 @@ export default function LocationsPage() {
   const states: Loc['state'][] = ['NSW', 'QLD', 'VIC'];
   return (
     <>
-      <PageHero img={WEB('locations-hero')} crumb="Locations" n={['10', 'Stores · NSW, QLD & VIC']}
+      <PageHero img={WEB('locations-hero')} crumb="Locations" n={['08', 'Stores · NSW, QLD & VIC']}
         title={<>Find your<br /><b>nearest.</b></>}
         text="Hand car wash and detailing at shopping centres across NSW, QLD and VIC. Drive in while you shop and drive out gleaming." />
-      <Facts items={[['6', 'NSW stores'], ['3', 'QLD stores'], ['1', 'New VIC store'], ['8am–5pm', 'Open 7 days']]} />
+      <Facts items={[['5', 'NSW stores'], ['2', 'QLD stores'], ['1', 'New VIC store'], ['8am–5pm', 'Open 7 days']]} />
       <LocationsSec />
 
       <section className="sec" style={{ background: '#fff' }}>

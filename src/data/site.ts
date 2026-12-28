@@ -73,12 +73,10 @@ export const LOCATIONS: Loc[] = [
   loc('Salamander Bay', 'NSW', '02 4062 7403', 0, '2 Town Centre Cct, Salamander Bay NSW 2317', '', -32.723, 152.077),
   loc('Greenhills', 'NSW', '02 4062 7401', 0, 'Padsite 5, 1 Molly Morgan Dr, East Maitland NSW 2323', 'Rooftop & ground carparks', -32.748, 151.585),
   loc('Forster', 'NSW', '02 5502 6001', 0, 'Stockland Forster (next to Bunnings), 3-17 Breese Pde, Forster NSW 2428', '', -32.185, 152.514),
-  loc('Orange', 'NSW', '02 5341 0000', 0, '190 Anson St, Orange NSW 2800', '', -33.284, 149.101),
   loc('Dubbo', 'NSW', '02 5809 8171', 0, '177 Macquarie St (entry via Bultje St), Dubbo NSW 2830', '', -32.247, 148.604),
   loc('Goulburn Square', 'NSW', '02 3815 3000', 0, '217 Auburn St, Goulburn NSW 2580', '', -34.754, 149.719),
   loc('Bundaberg', 'QLD', '07 4351 1005', 0, 'Shop 425/119 Takalvan St, Avoca QLD 4670', '', -24.881, 152.329),
   loc('Hervey Bay', 'QLD', '07 4141 3006', 0, '6 Central Ave, Pialba QLD 4655', '', -25.288, 152.841),
-  loc('Carseldine', 'QLD', '07 3610 0004', 0, '', '', -27.348, 153.019),
 ];
 export const telHref = (phone: string) => 'tel:+61' + phone.replace(/\s/g, '').slice(1);
 export const locHours = (l: Loc) => (l.isNew ? 'New store · call for details' : l.name === 'Greenhills' ? 'Daily 8–5 · Thu to 7pm' : 'Daily 8am – 5pm');

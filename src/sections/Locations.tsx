@@ -66,7 +66,7 @@ export default function Locations({ showSpot = true, showEnquiry = true }: { sho
 
   return (
     <section className="sec" id="locations">
-      <div className="hd"><div><span className="num">08 — Locations</span><h2 className="T">Find your<br /><b>nearest</b></h2></div><p>Hand car wash and detailing near you in Salamander Bay (Port Stephens), East Maitland, Forster, Orange, Dubbo, Goulburn, Bundaberg, Hervey Bay, Carseldine and Craigieburn. Open 7 days, 8am to 5pm (Greenhills until 7pm Thursdays).</p></div>
+      <div className="hd"><div><span className="num">08 — Locations</span><h2 className="T">Find your<br /><b>nearest</b></h2></div><p>Hand car wash and detailing near you in Salamander Bay (Port Stephens), East Maitland, Forster, Dubbo, Goulburn, Bundaberg, Hervey Bay and Craigieburn. Open 7 days, 8am to 5pm (Greenhills until 7pm Thursdays).</p></div>
       {showSpot && (
         <div className="spot rv">
           <div className="spot-im"><img className="ph" src={IMGS.craigieburnStore} alt="The new Majestic1 Carwash in Craigieburn" /><span className="spot-tag">New store</span></div>
