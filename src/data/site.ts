@@ -112,7 +112,7 @@ export const VIC: VicGroup[] = [
 ];
 export const VIC_UPG: [string, number | null][] = [['Headlight restoration', 60], ['Machine cut & polish', 199], ['Clay bar treatment', 59], ['Seat or mat deep clean (each)', 40], ['Leather conditioning', 75], ['Hand wax & clay bar', 55], ['Wheel detail (each)', 25], ['Mud removal (heavy soiling)', null], ['Sand extraction / pet hair removal', null]];
 
-// ===== NSW & QLD SERVICES (booking) =====
+// ===== NSW & QLD SERVICES (packages / compare; online booking uses data/iwash.ts) =====
 export interface StdService { id: string; n: string; g: string; p: number; k?: number; d: string; m: number }
 export const SV: StdService[] = [
   { id: 'express', n: 'Express', g: 'Wash', p: 35, k: 1, d: '20–30 min', m: 30 },
@@ -125,10 +125,6 @@ export const SV: StdService[] = [
   { id: 'deluxe', n: 'Detail Deluxe', g: 'Detail', p: 320, d: 'About 3 hrs', m: 180 },
   { id: 'showroom', n: 'Showroom', g: 'Detail', p: 450, d: '3+ hrs', m: 180 },
 ];
-export type BookVicService = VicService & { g: string };
-export const SVV: BookVicService[] = VIC.flatMap(g => g.items.map(s => ({ ...s, g: g.g.split(' ').pop() === 'shine' ? 'Wash' : g.g === 'Protect' ? 'Protect' : 'Detail' })));
-export type AnyService = StdService | BookVicService;
-export const isVicSvc = (s: AnyService): s is BookVicService => (s as BookVicService).ps !== undefined;
 
 // NSW & QLD price list (homepage menu)
 export interface MenuItem { n: string; tag?: string; base?: number; price: string; d: string }

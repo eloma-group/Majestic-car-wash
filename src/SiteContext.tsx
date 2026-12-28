@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { LOCATIONS, SV, SVV, type AnyService, type Loc } from './data/site';
+import { LOCATIONS, waLink, type Loc } from './data/site';
+import { iwashServiceFor, toIwashSite, type IwashService } from './data/iwash';
 
 export interface BookingState {
-  loc: string;
+  loc: string; // iWASH site name
   vi: number; // vehicle index
-  svc: AnyService | null;
+  svc: IwashService | null;
   date: Date | null;
   time: number | null;
   adds: number[];
@@ -15,7 +16,7 @@ export interface BookingState {
   fRego: string;
   fNotes: string;
   ref: string; // booking reference (set on confirm)
-  wa: string; // WhatsApp link for the confirmed booking
+  wa: string; // WhatsApp link with the booking details (fallback / follow-up)
 }
 
 export interface NearState {
@@ -79,13 +80,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  /** Mirrors the original "#bkLoc change" handler */
+  /** Accepts an iWASH site or a store name from LOCATIONS (stores not in iWASH clear the choice) */
   const setBookLoc = useCallback((value: string) => {
-    setBState(b => {
-      const list: AnyService[] = value === 'Craigieburn' ? SVV : SV;
-      const svc = b.svc && list.some(s => s.id === b.svc!.id) ? b.svc : null;
-      return { ...b, loc: value, time: null, svc, adds: [] };
-    });
+    setBState(b => ({ ...b, loc: toIwashSite(value), time: null }));
   }, []);
 
   const [bookOpen, setBookOpen] = useState(false);
@@ -115,14 +112,17 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const scrollToBook = openBook;
 
   const pickVic = useCallback((id: string, vi?: number) => {
-    const svc = SVV.find(s => s.id === id) || null;
-    setB({ loc: 'Craigieburn', svc, vi: vi ?? priceVi, step: 1 });
+    // Ceramic coating is quoted by the team, not booked in iWASH
+    if (id === 'v_ceramic') {
+      window.open(waLink("Hi Majestic1 Carwash, I'd like a quote for Gtechniq ceramic coating."), '_blank', 'noopener');
+      return;
+    }
+    setB({ svc: iwashServiceFor(id), vi: vi ?? priceVi, time: null, step: 1 });
     scrollToBook();
   }, [priceVi, setB, scrollToBook]);
 
   const pickStd = useCallback((id: string) => {
-    const svc = SV.find(s => s.id === id) || null;
-    setB(b => (b.loc === 'Craigieburn' ? { loc: '', adds: [], svc, step: 1 } : { svc, step: 1 }));
+    setB({ svc: iwashServiceFor(id), time: null, step: 1 });
     scrollToBook();
   }, [setB, scrollToBook]);
 
@@ -131,7 +131,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     const dists: Record<string, number> = {};
     ds.forEach(d => (dists[d.l.name] = d.k));
     setNear(n => ({ loading: false, msg: 'Stores sorted by distance from you.', dists, order: ds.map(d => d.l.name), nearest: ds[0], stamp: n.stamp + 1 }));
-    if (!bRef.current.loc) setBookLoc(ds[0].l.name);
+    const bookable = ds.find(d => toIwashSite(d.l.name));
+    if (!bRef.current.loc && bookable) setBookLoc(bookable.l.name);
   }, [setBookLoc]);
 
   const locate = useCallback(() => {

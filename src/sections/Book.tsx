@@ -1,34 +1,30 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { IMGS, LOCATIONS, SV, SVV, VEHICLES, VIC_UPG, isVicSvc, waLink, type AnyService } from '../data/site';
+import { IMGS, VEHICLES, VIC_UPG, waLink } from '../data/site';
+import { IWASH_MENU, IWASH_SITES, LATE_THURSDAY, auPhone, type IwashService } from '../data/iwash';
 import { WaIcon } from '../components/icons';
+import { getTracking } from '../lib/tracking';
 import { useSite, type BookingState } from '../SiteContext';
 
 const fmtD = (d: Date) => d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const pad = (n: number) => String(n).padStart(2, '0');
 const tlabel = (m: number) => { let h = Math.floor(m / 60); const mm = m % 60, ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + pad(mm) + ap; };
 
-function price(s: AnyService, B: BookingState): number | null {
-  if (isVicSvc(s)) return s.ps ? s.ps[B.vi] : null;
-  return s.k ? s.p + VEHICLES[B.vi].add : s.p;
-}
-function priceTxt(s: AnyService, B: BookingState): ReactNode {
-  const p = price(s, B);
-  if (p === null) return 'Quote';
-  return <>${p}{!isVicSvc(s) && !s.k && VEHICLES[B.vi].add ? <small>from</small> : null}</>;
-}
+const price = (s: IwashService, B: BookingState) => s.ps[B.vi];
+const ymd = (d: Date) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const hhmm = (m: number) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
 
 function Summary({ B }: { B: BookingState }) {
   const s = B.svc!;
   const p = price(s, B);
   const addT = B.adds.map(i => VIC_UPG[i]);
   const addSum = addT.reduce((a, u) => a + (u[1] || 0), 0);
-  const quote = p === null || addT.some(u => !u[1]);
+  const quote = addT.some(u => !u[1]);
   const rows: [string, string][] = [['Service', s.n + ' · ' + VEHICLES[B.vi].name]];
   if (addT.length) rows.push(['Upgrades', addT.map(u => u[0]).join(', ')]);
   rows.push(['Location', B.loc], ['Date', fmtD(B.date!)], ['Time', tlabel(B.time!) + ' · ' + s.d], ['Name', B.fName.trim()], ['Mobile', B.fPhone.trim()]);
   if (B.fRego.trim()) rows.push(['Rego', B.fRego.trim().toUpperCase()]);
   if (B.fNotes.trim()) rows.push(['Notes', B.fNotes.trim()]);
-  const tot = p === null ? 'Quote on inspection' : ((!isVicSvc(s) && !s.k) || addT.length ? 'From ' : '') + '$' + (p + addSum) + (quote && p !== null ? ' + quote' : '');
+  const tot = (addT.length ? 'From ' : '') + '$' + (p + addSum) + (quote ? ' + quote' : '');
   return (
     <>
       {rows.map(r => <div key={r[0]}><span>{r[0]}</span><b>{r[1]}</b></div>)}
@@ -45,9 +41,9 @@ function BookingBody({ modal }: { modal?: boolean }) {
   const [vm, setVm] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const [errs, setErrs] = useState<Record<string, string>>({});
   const timers = useRef<Record<string, number>>({});
-
-  const isVic = B.loc === 'Craigieburn';
-  const list: AnyService[] = isVic ? SVV : SV;
+  const [sending, setSending] = useState(false);
+  const [failWa, setFailWa] = useState(''); // WhatsApp fallback link when iWASH can't be reached
+  const hp = useRef<HTMLInputElement>(null); // spam honeypot (hidden from people)
 
   const err = (id: string, msg: string) => {
     setErrs(e => ({ ...e, [id]: msg }));
@@ -59,7 +55,9 @@ function BookingBody({ modal }: { modal?: boolean }) {
     if (n >= 2) { if (!B.loc) return err('err1', 'Please choose a location.'); if (!B.svc) return err('err1', 'Please choose a package.'); }
     if (n >= 3) { if (!B.date || B.time === null) return err('err2', 'Please choose a date and time.'); }
     if (n >= 4) {
-      if (!B.fName.trim() || B.fPhone.trim().replace(/\D/g, '').length < 8) return err('err3', 'Please add your name and a mobile number.');
+      if (!B.fName.trim()) return err('err3', 'Please add your name.');
+      if (!auPhone(B.fPhone)) return err('err3', 'Please add a valid Australian phone number.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(B.fEmail.trim())) return err('err3', 'Please add a valid email address.');
       if (!B.fRego.trim()) return err('err3', 'Please add your vehicle rego.');
     }
     return true;
@@ -83,7 +81,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
   if (!B.date) slots = <p className="slot-empty">Choose a day on the calendar to see available times.</p>;
   else {
     slotHd = B.date.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short' });
-    const close = (B.loc === 'Greenhills' && B.date.getDay() === 4) ? 19 * 60 : 17 * 60;
+    const close = (LATE_THURSDAY.includes(B.loc) && B.date.getDay() === 4) ? 19 * 60 : 17 * 60;
     const dur = B.svc ? B.svc.m : 30;
     const now = new Date();
     const isToday = B.date.getTime() === today.getTime();
@@ -96,11 +94,45 @@ function BookingBody({ modal }: { modal?: boolean }) {
     slots = btns.length ? btns : <p className="slot-empty">No times left on this day. Please choose another date.</p>;
   }
 
-  const confirm = () => {
+  /** Sends the booking to iWASH via /api/booking */
+  const confirm = async () => {
+    if (sending || !valid(4)) return;
     const ref = 'M1-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    const msg = `Hi Majestic1 Carwash, I'd like to book:\n${B.svc!.n} (${VEHICLES[B.vi].name})${B.adds.length ? '\nUpgrades: ' + B.adds.map(i => VIC_UPG[i][0]).join(', ') : ''}\n${B.loc}\n${fmtD(B.date!)} at ${tlabel(B.time!)}\nName: ${B.fName.trim()}\nMobile: ${B.fPhone.trim()}${B.fRego.trim() ? '\nRego: ' + B.fRego.trim().toUpperCase() : ''}\nRef: ${ref}`;
-    setB({ ref, wa: waLink(msg) });
-    bookStep(5);
+    const upgrades = B.adds.map(i => VIC_UPG[i][0]);
+    const msg = `Hi Majestic1 Carwash, I'd like to book:\n${B.svc!.n} (${VEHICLES[B.vi].name})${upgrades.length ? '\nUpgrades: ' + upgrades.join(', ') : ''}\n${B.loc}\n${fmtD(B.date!)} at ${tlabel(B.time!)}\nName: ${B.fName.trim()}\nMobile: ${B.fPhone.trim()}\nRego: ${B.fRego.trim().toUpperCase()}\nRef: ${ref}`;
+    setSending(true);
+    setFailWa('');
+    try {
+      const res = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          site: B.loc,
+          productKey: B.svc!.keys[B.vi],
+          vehicle: B.vi,
+          date: ymd(B.date!),
+          time: hhmm(B.time!),
+          name: B.fName.trim(),
+          phone: auPhone(B.fPhone),
+          email: B.fEmail.trim(),
+          rego: B.fRego.trim().toUpperCase(),
+          notes: B.fNotes.trim(),
+          upgrades,
+          ref,
+          company: hp.current?.value ?? '',
+          tracking: getTracking(),
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) throw new Error(data?.error || 'Booking failed');
+      setB({ ref, wa: waLink(msg) });
+      bookStep(5);
+    } catch (e) {
+      setFailWa(waLink(msg));
+      err('err4', e instanceof Error && e.message !== 'Failed to fetch' ? e.message : 'We couldn’t send your booking.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const ics = () => {
@@ -118,6 +150,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
 
   const again = () => {
     setB({ svc: null, adds: [], date: null, time: null, fName: '', fPhone: '', fEmail: '', fRego: '', fNotes: '', ref: '', wa: '' });
+    setFailWa('');
     bookStep(1);
   };
 
@@ -140,23 +173,20 @@ function BookingBody({ modal }: { modal?: boolean }) {
           <div className="bk-lbl">Location</div>
           <select className="bk-sel" id={I('bkLoc')} value={B.loc} onChange={e => setBookLoc(e.target.value)}>
             <option value="">Select a location</option>
-            {LOCATIONS.map(l => <option key={l.name} value={l.name}>{l.name}, {l.state}{l.isNew ? ' (new)' : ''}</option>)}
+            {IWASH_SITES.map(l => <option key={l} value={l}>{l}</option>)}
           </select>
           <div className="bk-lbl">Vehicle</div>
           <div className="bk-seg" id={I('bkVeh')}>{VEHICLES.map((v, i) => <button key={v.label} className={B.vi === i ? 'on' : undefined} onClick={() => setB({ vi: i })}>{v.label}</button>)}</div>
           <div className="bk-lbl">Package</div>
           <div className="bk-svcs" id={I('bkSvc')}>
-            {list.map(s => {
-              const tag = isVicSvc(s) ? s.tag : undefined;
-              return (
-                <button key={s.id} className={'svc' + (B.svc && B.svc.id === s.id ? ' on' : '') + (tag ? ' has2' : '')} data-id={s.id} onClick={() => setB({ svc: s, time: null })}>
-                  {tag && <span className="tag2">{tag}</span>}<span className="grp">{s.g}</span><b>{s.n}</b><span className="pr">{priceTxt(s, B)}</span><span className="du">{s.d}</span>
-                </button>
-              );
-            })}
+            {IWASH_MENU.map(s => (
+              <button key={s.id} className={'svc' + (B.svc && B.svc.id === s.id ? ' on' : '') + (s.tag ? ' has2' : '')} data-id={s.id} onClick={() => setB({ svc: s, time: null })}>
+                {s.tag && <span className="tag2">{s.tag}</span>}<span className="grp">{s.g}</span><b>{s.n}</b><span className="pr">${price(s, B)}</span><span className="du">{s.d}</span>
+              </button>
+            ))}
           </div>
-          <div className="bk-add" id={I('bkAdd')} hidden={!isVic}><div className="bk-lbl">Premium upgrades (optional)</div><div className="chips" id={I('bkAddC')}>
-            {isVic && VIC_UPG.map((u, i) => {
+          <div className="bk-add" id={I('bkAdd')}><div className="bk-lbl">Premium upgrades (optional)</div><div className="chips" id={I('bkAddC')}>
+            {VIC_UPG.map((u, i) => {
               const on = B.adds.includes(i);
               return <label key={u[0]} className={on ? 'on' : ''}><input type="checkbox" checked={on} onChange={e => setB(b => ({ adds: e.target.checked ? [...b.adds, i] : b.adds.filter(x => x !== i) }))} />{u[0]} <small>{u[1] ? 'from $' + u[1] : 'ask staff'}</small></label>;
             })}
@@ -184,24 +214,26 @@ function BookingBody({ modal }: { modal?: boolean }) {
         <div className={pane(3)} data-step="3">
           <h3 className="T">Your details</h3>
           <div className="two"><div className="fl"><label>Full name</label><input {...field('fName')} autoComplete="name" /></div><div className="fl"><label>Mobile</label><input {...field('fPhone')} type="tel" autoComplete="tel" /></div></div>
-          <div className="two"><div className="fl"><label>Email (optional)</label><input {...field('fEmail')} type="email" autoComplete="email" /></div><div className="fl"><label>Vehicle rego</label><input {...field('fRego')} autoComplete="off" style={{ textTransform: 'uppercase', letterSpacing: '.08em' }} /></div></div>
-          <div className="fl"><label>Notes (optional)</label><input {...field('fNotes')} /></div>
+          <div className="two"><div className="fl"><label>Email</label><input {...field('fEmail')} type="email" autoComplete="email" /></div><div className="fl"><label>Vehicle rego</label><input {...field('fRego')} autoComplete="off" style={{ textTransform: 'uppercase', letterSpacing: '.08em' }} /></div></div>
+          <div className="fl"><label>Notes (optional)</label><input {...field('fNotes')} maxLength={300} /></div>
+          <input ref={hp} name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
           <div className="bk-foot"><button className="bk-back" onClick={() => next(2)}>← Back</button><span className="bk-err" id={I('err3')}>{errs.err3}</span><button className="bt r" onClick={() => next(4)}>Review booking</button></div>
         </div>
 
         <div className={pane(4)} data-step="4">
           <h3 className="T">Confirm your booking</h3>
           <div className="sum" id={I('sum')}>{step >= 4 && B.svc && B.date && B.time !== null && <Summary B={B} />}</div>
-          <div className="bk-foot"><button className="bk-back" onClick={() => next(3)}>← Back</button><span></span><button className="bt r" id={I('bkConfirm')} onClick={confirm}>Confirm booking</button></div>
+          {failWa && <p className="done-p" style={{ marginTop: 18 }}>Our booking system didn’t respond. You can send the same booking to our team on WhatsApp instead: <a href={failWa} target="_blank" rel="noopener" style={{ color: 'var(--red)', fontWeight: 500 }}>send via WhatsApp</a>.</p>}
+          <div className="bk-foot"><button className="bk-back" onClick={() => next(3)} disabled={sending}>← Back</button><span className="bk-err" id={I('err4')}>{errs.err4}</span><button className="bt r" id={I('bkConfirm')} onClick={confirm} disabled={sending} aria-busy={sending}>{sending ? 'Sending…' : 'Confirm booking'}</button></div>
         </div>
 
         <div className={pane(5)} data-step="5">
           <div className="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
-          <h3 className="T">Almost done</h3>
-          <p className="done-p" id={I('doneP')}>{B.ref && <>Thanks {B.fName.trim().split(' ')[0]}! Your booking reference is <b style={{ color: 'var(--ink)' }}>{B.ref}</b>. Tap the WhatsApp button below to send it straight to our {B.loc} team, who will confirm your booking.</>}</p>
+          <h3 className="T">Booking received</h3>
+          <p className="done-p" id={I('doneP')}>{B.ref && <>Thanks {B.fName.trim().split(' ')[0]}! Your booking has been sent to our {B.loc} team. Your reference is <b style={{ color: 'var(--ink)' }}>{B.ref}</b>. If you need to change anything, message us on WhatsApp.</>}</p>
           <div className="sum" id={I('sum2')}>{step === 5 && B.svc && B.date && B.time !== null && <Summary B={B} />}</div>
           <div className="done-acts">
-            <a className="bt wab" id={I('bkWa')} href={B.wa || '#'} target="_blank" rel="noopener"><WaIcon />Send to us on WhatsApp</a>
+            <a className="bt wab" id={I('bkWa')} href={B.wa || '#'} target="_blank" rel="noopener"><WaIcon />Message us on WhatsApp</a>
             <button className="bt d" id={I('bkIcs')} onClick={ics}>Add to my calendar</button>
             <button className="bk-back" id={I('bkAgain')} onClick={again}>Make another booking</button>
           </div>

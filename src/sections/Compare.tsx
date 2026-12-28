@@ -12,7 +12,7 @@ function CellView({ v }: { v: Cell }) {
 }
 
 export default function Compare() {
-  const { menuMode, setPriceVi, pickVic, B, setB, setBookLoc, scrollToBook } = useSite();
+  const { menuMode, setPriceVi, pickVic, pickStd, setB } = useSite();
   const [mode, setMode] = useState<'std' | 'vic'>('std');
   const [vi, setVi] = useState(0);
   const [hl, setHl] = useState<number | null>(null);
@@ -47,10 +47,8 @@ export default function Compare() {
 
   const book = (id: string) => {
     if (mode === 'vic') { setPriceVi(vi); pickVic(id, vi); return; }
-    if (B.loc === 'Craigieburn' || !B.loc) setBookLoc('');
-    const svc = SS.find(s => s.id === id) || null;
-    setB({ vi, svc, time: null });
-    scrollToBook();
+    setB({ vi });
+    pickStd(id);
   };
 
   const c = (i: number) => ({

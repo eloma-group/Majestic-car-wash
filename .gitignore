@@ -4,3 +4,5 @@ dist
 _src/original.html
 _src/stripped.html
 _src/*.txt
+local.settings.json
+tsconfig.tsbuildinfo
