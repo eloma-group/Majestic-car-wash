@@ -14,6 +14,7 @@ export function Reel({ k, cap, n }: { k: keyof typeof VIDEOS; cap: string; n: nu
   const userPaused = useRef(false);
   useEffect(() => {
     const el = v.current!;
+    el.muted = true; // autoplay needs muted; set explicitly (some engines ignore the prerendered attribute)
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) {
         if (!el.getAttribute('src')) el.src = VIDEOS[k].src;
@@ -30,7 +31,7 @@ export function Reel({ k, cap, n }: { k: keyof typeof VIDEOS; cap: string; n: nu
   };
   return (
     <figure className="reel rv" onClick={toggle}>
-      <video ref={v} muted loop playsInline preload="none" poster={VIDEOS[k].poster}></video>
+      <video ref={v} muted loop playsInline preload="none" poster={VIDEOS[k].poster} suppressHydrationWarning></video>
       <figcaption><span>{String(n).padStart(2, '0')}</span>{cap}</figcaption>
       <span className="pz"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg></span>
     </figure>

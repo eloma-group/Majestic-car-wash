@@ -39,6 +39,9 @@ function BookingBody({ modal }: { modal?: boolean }) {
   const today = useMemo(() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }, []);
   const maxD = useMemo(() => { const m = new Date(today); m.setDate(m.getDate() + 60); return m; }, [today]);
   const [vm, setVm] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+  // The calendar depends on today's date, so it is rendered in the browser only (prerendered HTML is from build time)
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [errs, setErrs] = useState<Record<string, string>>({});
   const timers = useRef<Record<string, number>>({});
   const [sending, setSending] = useState(false);
@@ -198,6 +201,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
           <h3 className="T">Pick a date &amp; time</h3>
           <div className="bk-dt">
             <div className="cal">
+              {mounted && <>
               <div className="cal-h">
                 <button id={I('calP')} aria-label="Previous month" disabled={vm <= new Date(today.getFullYear(), today.getMonth(), 1)} onClick={() => setVm(new Date(vm.getFullYear(), vm.getMonth() - 1, 1))}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 6l-6 6 6 6" /></svg></button>
                 <b id={I('calM')}>{vm.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</b>
@@ -205,6 +209,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
               </div>
               <div className="cal-w"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
               <div className="cal-g" id={I('calG')}>{calCells}</div>
+              </>}
             </div>
             <div className="slots"><div className="bk-lbl" id={I('slotHd')}>{slotHd}</div><div className="slot-g" id={I('slotG')}>{slots}</div></div>
           </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import LocationsSec from '../sections/Locations';
 import Book from '../sections/Book';
-import { Facts, Head, PageHero, WEB, useTitle } from '../components/PageParts';
+import { Facts, Head, PageHero, WEB } from '../components/PageParts';
 import { LOCATIONS, locAddr, locHours, mapHref, telHref, type Loc } from '../data/site';
 import { useSite } from '../SiteContext';
 
@@ -41,7 +41,6 @@ function Store({ l, onMap }: { l: Loc; onMap: (l: Loc) => void }) {
 }
 
 export default function LocationsPage() {
-  useTitle('Locations', 'Majestic1 Carwash locations: Salamander Bay, East Maitland (Greenhills), Forster, Dubbo, Goulburn, Bundaberg, Hervey Bay and Craigieburn. Open 7 days.');
   const [map, setMap] = useState<Loc>(LOCATIONS[1]);
   const showMap = (l: Loc) => {
     setMap(l);

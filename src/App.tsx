@@ -13,6 +13,7 @@ import LocationsPage from './pages/Locations';
 import BlogPage from './pages/Blog';
 import ArticlePage from './pages/Article';
 import FaqPage from './pages/Faq';
+import NotFoundPage from './pages/NotFound';
 
 export default function App() {
   return (
@@ -31,7 +32,7 @@ export default function App() {
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<ArticlePage />} />
           <Route path="faq" element={<FaqPage />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </SiteProvider>

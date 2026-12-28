@@ -1,9 +1,8 @@
 import CompareSec from '../sections/Compare';
 import Book from '../sections/Book';
-import { Cards, Head, PageHero, WEB, useTitle } from '../components/PageParts';
+import { Cards, Head, PageHero, WEB } from '../components/PageParts';
 
 export default function ComparePage() {
-  useTitle('Compare Packages', 'Compare Majestic1 Carwash packages side by side: what each wash and detail includes, prices by vehicle size, and approximate times.');
   return (
     <>
       <PageHero img={WEB('compare-hero')} crumb="Compare" n={['08', 'Packages compared']}

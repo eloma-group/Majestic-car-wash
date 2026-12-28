@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { PageHero, useTitle } from '../components/PageParts';
+import { PageHero } from '../components/PageParts';
 import { POSTS, getPost } from '../data/blog';
 import { LINKS } from '../data/site';
 import { WaIcon } from '../components/icons';
@@ -7,7 +7,6 @@ import { WaIcon } from '../components/icons';
 export default function ArticlePage() {
   const { slug = '' } = useParams();
   const post = getPost(slug);
-  useTitle(post?.title ?? 'Blog', post?.excerpt);
   if (!post) return <Navigate to="/blog" replace />;
   const more = POSTS.filter(p => p.slug !== post.slug).slice(0, 5);
   return (

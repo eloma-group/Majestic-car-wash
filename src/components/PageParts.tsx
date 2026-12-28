@@ -1,23 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LINKS } from '../data/site';
 import { WaIcon } from './icons';
 
 export const WEB = (n: string) => `/assets/web/${n}.jpg`;
-
-export function useTitle(title: string, description?: string) {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = title + ' | Majestic1 Carwash';
-    const meta = document.querySelector('meta[name="description"]');
-    const prevD = meta?.getAttribute('content');
-    if (meta && description) meta.setAttribute('content', description);
-    return () => {
-      document.title = prev;
-      if (meta && prevD) meta.setAttribute('content', prevD);
-    };
-  }, [title, description]);
-}
 
 export function PageHero({ img, crumb, title, text, n, children, pos }: {
   img: string; crumb: string; title: ReactNode; text: ReactNode; n?: [string, string]; children?: ReactNode; pos?: string;

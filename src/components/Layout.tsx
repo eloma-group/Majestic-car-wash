@@ -4,6 +4,7 @@ import { IMGS, LINKS, LOCATIONS, NAV } from '../data/site';
 import { Shield, SOCIAL, WaIcon } from './icons';
 import { BookingModal } from '../sections/Book';
 import { useSite } from '../SiteContext';
+import { useSeo } from '../seo';
 
 export function Social() {
   return (
@@ -125,6 +126,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const { openBook, closeBook } = useSite();
   useReveal(pathname);
+  useSeo(pathname);
   useEffect(() => closeBook(), [pathname, closeBook]);
   useParallax();
 

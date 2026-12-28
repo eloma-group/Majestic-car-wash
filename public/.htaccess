@@ -21,12 +21,12 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Everything else goes to the React app
-  RewriteRule ^ index.html [L]
+  # Everything else goes to the React app shell (pages are prerendered as <route>/index.html)
+  RewriteRule ^ spa.html [L]
 </IfModule>
 
 # Fallback if mod_rewrite is unavailable
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
 
 # Correct MIME types
 <IfModule mod_mime.c>

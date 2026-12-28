@@ -1,6 +1,6 @@
 import { Packages as PackagesSec, HowItWorks } from '../sections/Simple';
 import Book from '../sections/Book';
-import { Facts, Head, PageHero, Split, WEB, useTitle } from '../components/PageParts';
+import { Facts, Head, PageHero, Split, WEB } from '../components/PageParts';
 import { MENU, VEHICLES } from '../data/site';
 import { useSite } from '../SiteContext';
 
@@ -26,7 +26,6 @@ const DETAIL: Record<string, { tag: string; body: string[]; often: string; for: 
 const ITEMS = MENU.flatMap(g => g.items.map(s => ({ ...s, grp: g.short })));
 
 export default function PackagesPage() {
-  useTitle('Packages', 'Hand car wash and detailing packages from Majestic1 Carwash: Express Wash, Top Seller Wash, Hand Polish, Mini Detail, Interior Detail, Showroom Detail, Paint Protection and Gtechniq ceramic coating.');
   const { pickService } = useSite();
   return (
     <>

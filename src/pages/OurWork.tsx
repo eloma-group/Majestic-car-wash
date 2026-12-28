@@ -1,6 +1,6 @@
 import Gallery from '../sections/Gallery';
 import { HowItWorks } from '../sections/Simple';
-import { Cta, Head, PageHero, WEB, useTitle } from '../components/PageParts';
+import { Cta, Head, PageHero, WEB } from '../components/PageParts';
 import { IMGS } from '../data/site';
 
 const MOSAIC: [string, string, string][] = [
@@ -14,7 +14,6 @@ const MOSAIC: [string, string, string][] = [
 ];
 
 export default function OurWorkPage() {
-  useTitle('Our Work', 'Real work from Majestic1 Carwash wash bays: snow foam, hand-washed wheels, engine bay detailing and before-and-after results.');
   return (
     <>
       <PageHero img={WEB('work-hero')} crumb="Our work" n={['04', 'Reels from our bays']}

@@ -6,3 +6,4 @@ _src/stripped.html
 _src/*.txt
 local.settings.json
 tsconfig.tsbuildinfo
+dist-ssr

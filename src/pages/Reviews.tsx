@@ -1,9 +1,8 @@
 import { Band, Reviews as ReviewsSec } from '../sections/Simple';
-import { Cards, Cta, Head, PageHero, Steps, WEB, useTitle } from '../components/PageParts';
+import { Cards, Cta, Head, PageHero, Steps, WEB } from '../components/PageParts';
 import { LINKS } from '../data/site';
 
 export default function ReviewsPage() {
-  useTitle('Reviews', 'What drivers say about Majestic1 Carwash. Read and write reviews on Google and Trustpilot.');
   return (
     <>
       <PageHero img={WEB('reviews-hero')} crumb="Reviews" n={['5,000+', 'Happy customers']}

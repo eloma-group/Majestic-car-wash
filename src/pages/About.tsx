@@ -1,8 +1,7 @@
 import { About as AboutSec, Band, HowItWorks, Membership } from '../sections/Simple';
-import { Cards, Cta, Facts, Head, NumList, PageHero, Split, WEB, useTitle } from '../components/PageParts';
+import { Cards, Cta, Facts, Head, NumList, PageHero, Split, WEB } from '../components/PageParts';
 
 export default function AboutPage() {
-  useTitle('About Us', 'Majestic1 Carwash hand washes and details every car by hand, with 50+ trained technicians across 8 locations in NSW, QLD and VIC.');
   return (
     <>
       <PageHero img={WEB('about-hero')} crumb="About us" n={['08', 'Locations · 3 states']}

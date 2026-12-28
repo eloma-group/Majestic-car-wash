@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { LOCATIONS, waLink, type Loc } from './data/site';
 import { iwashServiceFor, toIwashSite, type IwashService } from './data/iwash';
 
@@ -139,7 +139,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, [apply]);
 
   // for testing / integrations
-  (window as unknown as { M1_nearest: typeof apply }).M1_nearest = apply;
+  useEffect(() => { (window as unknown as { M1_nearest: typeof apply }).M1_nearest = apply; }, [apply]);
 
   const value = useMemo<Ctx>(() => ({
     priceVi, setPriceVi, B, setB, setBookLoc, bookStep, scrollToBook, bookOpen, openBook, closeBook, pickService, near, locate,

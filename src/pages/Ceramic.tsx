@@ -1,6 +1,6 @@
 import { Ceramic as CeramicSec, Faq } from '../sections/Simple';
 import Book from '../sections/Book';
-import { Cards, Facts, Head, NumList, PageHero, Split, Steps, WEB, useTitle } from '../components/PageParts';
+import { Cards, Facts, Head, NumList, PageHero, Split, Steps, WEB } from '../components/PageParts';
 import { useSite } from '../SiteContext';
 import type { MouseEvent } from 'react';
 
@@ -16,7 +16,6 @@ const CERAMIC_FAQ: [string, string][] = [
 ];
 
 export default function CeramicPage() {
-  useTitle('Gtechniq Ceramic Coating', 'Gtechniq ceramic coating applied by accredited technicians at Majestic1 Carwash. 9H protection on paint and wheels, up to 5 years, with full paint correction first.');
   const { pickService } = useSite();
   const quote = (e: MouseEvent) => { e.preventDefault(); pickService('ceramic'); };
   return (

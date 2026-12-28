@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageHero, WEB, useTitle } from '../components/PageParts';
+import { PageHero, WEB } from '../components/PageParts';
 import { POSTS } from '../data/blog';
 
 export default function BlogPage() {
-  useTitle('Car Care Blog', 'Car care tips from the Majestic1 Carwash team: detailing guides, paint care, ceramic coating, seasonal advice and local guides.');
   const cats = ['All', ...Array.from(new Set(POSTS.map(p => p.cat)))];
   const [cat, setCat] = useState('All');
   const [feat, ...rest] = POSTS;

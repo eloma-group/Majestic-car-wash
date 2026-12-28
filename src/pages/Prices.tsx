@@ -1,10 +1,9 @@
 import PricesSec from '../sections/Prices';
 import Book from '../sections/Book';
-import { Cards, Facts, Head, PageHero, Split, WEB, useTitle } from '../components/PageParts';
+import { Cards, Facts, Head, PageHero, Split, WEB } from '../components/PageParts';
 import { Membership } from '../sections/Simple';
 
 export default function PricesPage() {
-  useTitle('Prices', 'Majestic1 Carwash price list: hand washes from $35, detailing from $149 and full Showroom details from $350. One menu at every store, priced for sedans, SUVs and 4WDs.');
   return (
     <>
       <PageHero img={WEB('prices-hero')} crumb="Prices" n={['$35', 'Hand washes from']}
