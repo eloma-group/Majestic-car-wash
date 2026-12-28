@@ -8,7 +8,9 @@ import { MENU } from './site';
 
 /** Booking locations: exactly as named in iWASH */
 export const IWASH_SITES = [
+  'Birtinya',
   'Bundaberg',
+  'Craigieburn',
   'Dubbo',
   'East Maitland',
   'Forster',
@@ -29,6 +31,7 @@ const LOC_TO_IWASH: Record<string, IwashSite> = {
   'Goulburn Square': 'Goulburn',
   Bundaberg: 'Bundaberg',
   'Hervey Bay': 'Hervey Bay',
+  Craigieburn: 'Craigieburn',
 };
 
 /** Accepts an iWASH site name or a store name from LOCATIONS; '' when it isn't bookable online */

@@ -20,7 +20,7 @@ const MENU = {
   '2402': [0, 1, 2], // Paint Protection
 };
 const SITES = new Set([
-  'Bundaberg', 'Dubbo', 'East Maitland', 'Forster', 'Goulburn',
+  'Birtinya', 'Bundaberg', 'Craigieburn', 'Dubbo', 'East Maitland', 'Forster', 'Goulburn',
   'Hervey Bay', 'Rooftop Carpark', 'Salamander Bay', 'Superior Carwash',
 ]);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
