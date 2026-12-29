@@ -3,9 +3,13 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 
-const crown = await sharp('public/assets/orig/logo.png').extract({ left: 0, top: 0, width: 312, height: 196 }).toBuffer();
+// The crown is the "M" of the logo; its right spike overlaps the "A", so crop wide and erase the A's leg
+const CROP = { left: 0, top: 0, width: 318, height: 196 };
+const { data, info } = await sharp('public/assets/orig/logo.png').extract(CROP).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) if (x > 296 && y > 98) data[(y * info.width + x) * 4 + 3] = 0;
+const crown = await sharp(data, { raw: info }).trim().png().toBuffer();
 const icon = async size => {
-  const inner = Math.round(size * 0.78);
+  const inner = Math.round(size * (size <= 48 ? 0.92 : 0.8));
   const c = await sharp(crown).resize({ width: inner, height: inner, fit: 'inside' }).toBuffer();
   return sharp({ create: { width: size, height: size, channels: 4, background: '#E31B23' } })
     .composite([{ input: c, gravity: 'center' }]).png().toBuffer();
