@@ -58,9 +58,9 @@ export default function CeramicPage() {
         <div className="pg-tw" style={{ marginBottom: 10 }}><table className="pg-t" style={{ minWidth: 0 }}>
           <thead><tr><th>Protection</th><th>Typical life</th><th>Bond</th></tr></thead>
           <tbody>
-            <tr><td>Carnauba wax</td><td>4–8 weeks</td><td>Sits on top</td></tr>
-            <tr><td>Polymer sealant</td><td>3–6 months</td><td>Sits on top</td></tr>
-            <tr className="hl"><td>Ceramic coating</td><td>Years</td><td>Bonds to clear coat</td></tr>
+            <tr><th scope="row">Carnauba wax</th><td>4–8 weeks</td><td>Sits on top</td></tr>
+            <tr><th scope="row">Polymer sealant</th><td>3–6 months</td><td>Sits on top</td></tr>
+            <tr className="hl"><th scope="row">Ceramic coating</th><td>Years</td><td>Bonds to clear coat</td></tr>
           </tbody>
         </table></div>
         <p>Factory clear coat is relatively soft. A cured ceramic coating is far harder and can only be removed by machine polishing, which is why it outlasts wax and sealants by years.</p>

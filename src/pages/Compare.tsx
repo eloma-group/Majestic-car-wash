@@ -22,14 +22,14 @@ export default function ComparePage() {
       <section className="sec" style={{ background: '#fff' }}>
         <Head num="Wash or detail?" title={<>What's the<br /><b>difference</b></>} />
         <div className="pg-tw"><table className="pg-t">
-          <thead><tr><th></th><th>Car wash</th><th>Detail</th></tr></thead>
+          <thead><tr><th><span className="vh">Compared</span></th><th>Car wash</th><th>Detail</th></tr></thead>
           <tbody>
-            <tr><td>Goal</td><td>Remove surface dirt and keep the car clean</td><td>Clean, correct and protect paint and interior</td></tr>
-            <tr><td>Time</td><td>20–45 minutes</td><td>1 hour to a full day</td></tr>
-            <tr><td>Paint</td><td>Hand wash and dry, optional wax</td><td>Clay decontamination, polishing, sealant or ceramic</td></tr>
-            <tr><td>Interior</td><td>Vacuum and windows</td><td>Steam cleaning, stain removal, leather conditioning</td></tr>
-            <tr><td>How often</td><td>Every 1–2 weeks</td><td>Every 4–8 months for most cars</td></tr>
-            <tr className="hl"><td>Our pick</td><td>Top Seller Wash</td><td>Showroom Detail</td></tr>
+            <tr><th scope="row">Goal</th><td>Remove surface dirt and keep the car clean</td><td>Clean, correct and protect paint and interior</td></tr>
+            <tr><th scope="row">Time</th><td>20–45 minutes</td><td>1 hour to a full day</td></tr>
+            <tr><th scope="row">Paint</th><td>Hand wash and dry, optional wax</td><td>Clay decontamination, polishing, sealant or ceramic</td></tr>
+            <tr><th scope="row">Interior</th><td>Vacuum and windows</td><td>Steam cleaning, stain removal, leather conditioning</td></tr>
+            <tr><th scope="row">How often</th><td>Every 1–2 weeks</td><td>Every 4–8 months for most cars</td></tr>
+            <tr className="hl"><th scope="row">Our pick</th><td>Top Seller Wash</td><td>Showroom Detail</td></tr>
           </tbody>
         </table></div>
       </section>

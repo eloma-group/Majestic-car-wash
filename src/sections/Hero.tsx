@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { IMGS, LINKS } from '../data/site';
 import { Pin, Shield, WaIcon } from '../components/icons';
 import { useSite } from '../SiteContext';
+import Img from '../components/Img';
 
 const SLIDES = [
   { cap: 'Foam & hand wash', src: IMGS.p_foam, alt: 'Car being hand washed' },
@@ -15,6 +16,14 @@ export default function Hero() {
   const [si, setSi] = useState(0);
   const [tick, setTick] = useState(0); // restarts the progress-bar animations
   const tm = useRef<number>(0);
+  // Only the first slide's photo loads up front; the others load once the page has finished loading
+  const [rest, setRest] = useState(false);
+  useEffect(() => {
+    const later = () => setTimeout(() => setRest(true), 1200);
+    if (document.readyState === 'complete') { const t = later(); return () => clearTimeout(t); }
+    addEventListener('load', later, { once: true });
+    return () => removeEventListener('load', later);
+  }, []);
 
   const go = (n: number) => {
     setSi((n + SLIDES.length) % SLIDES.length);
@@ -30,7 +39,7 @@ export default function Hero() {
     <header className="hero" id="top">
       {SLIDES.map((s, i) => (
         <div key={i} className={'slide' + (i === si ? ' on' : '')} data-cap={s.cap}>
-          <img className="ph" style={s.pos ? { objectPosition: s.pos } : undefined} src={s.src} alt={s.alt} />
+          {(i === 0 || rest) && <Img className="ph" priority={i === 0} loading="eager" style={s.pos ? { objectPosition: s.pos } : undefined} src={s.src} alt={s.alt} />}
         </div>
       ))}
       <a href="#locations" className="newtag"><b>New</b>New store: Craigieburn, VIC</a>
@@ -50,7 +59,7 @@ export default function Hero() {
         <div className="cnt"><b id="cur">{String(si + 1).padStart(2, '0')}</b> / 04</div>
         <div className="cap" id="cap">{SLIDES[si].cap}</div>
         <div className="bars" id="bars">
-          {SLIDES.map((_, i) => <button key={i} className={i === si ? 'on' : undefined} onClick={() => go(i)}><i key={tick}></i></button>)}
+          {SLIDES.map((_, i) => <button key={i} className={i === si ? 'on' : undefined} onClick={() => go(i)} aria-label={`Show slide ${i + 1}: ${SLIDES[i].cap}`} aria-current={i === si ? 'true' : undefined}><i key={tick}></i></button>)}
         </div>
       </div>
     </header>

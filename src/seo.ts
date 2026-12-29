@@ -8,7 +8,7 @@ import { POSTS, getPost } from './data/blog';
 import { FAQ_GROUPS } from './data/faq';
 
 /** Production domain: canonical URLs, sitemap and social tags point here */
-export const SITE_URL = 'https://www.majestic1carwash.com';
+export const SITE_URL = 'https://majestic1carwash.com';
 export const SITE_NAME = 'Majestic1 Carwash';
 const DEFAULT_IMAGE = '/assets/orig/p_bmw.jpg';
 const WEB = (n: string) => `/assets/web/${n}.jpg`;
@@ -47,6 +47,37 @@ export const PAGES: Record<string, PageDef> = {
 
 /** Every indexable URL (used for prerendering and the sitemap) */
 export const ROUTES: string[] = [...Object.keys(PAGES), ...POSTS.map(p => '/blog/' + p.slug)];
+
+/**
+ * 301 redirects from the old WordPress site's URLs, so links and search rankings carry over.
+ * Written into staticwebapp.config.json at build time (scripts/prerender.mjs). First match wins,
+ * and a trailing "*" matches any suffix.
+ */
+export const REDIRECTS: [string, string][] = [
+  // old blog posts that now live under /blog/
+  ...POSTS.filter(p => p.source).map(p => [new URL(p.source!).pathname.replace(/\/$/, ''), '/blog/' + p.slug] as [string, string]),
+  ['/about-us', '/about'],
+  ['/blogs', '/blog'],
+  ['/category/*', '/blog'],
+  ['/author/*', '/about'],
+  ['/team-member/*', '/about'],
+  ['/book-now', '/#book'],
+  ['/pricing', '/prices'],
+  ['/services-packages', '/packages'],
+  ['/services', '/packages'],
+  ['/service/*', '/packages'],
+  ['/service-category/*', '/packages'],
+  ['/express-wash', '/packages'],
+  ['/gifts-vouchers', '/'],
+  ['/qld', '/locations'],
+  ['/car-wash-is-best-to-keep-brand-new-car', '/blog'],
+  ['/car-wash-*', '/locations'], // old store pages: /car-wash-dubbo/, /car-wash-greenhills/ ...
+  ['/get-the-introduction-to-different-types-of-car-washes', '/blog'],
+  ['/prevention-measures-provide-for-a-car-air-conditioner', '/blog'],
+  ['/the-different-types-of-exterior-car-washes', '/blog'],
+  ['/types-of-car-services-you-need-for-the-long', '/blog'],
+  ['/we-provides-best-interior-car-service', '/blog'],
+];
 
 const abs = (path: string) => SITE_URL + (path === '/' ? '/' : path);
 const fullTitle = (t: string) => (t.includes(SITE_NAME) ? t : `${t} | ${SITE_NAME}`);

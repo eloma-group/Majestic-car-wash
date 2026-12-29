@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LINKS } from '../data/site';
 import { WaIcon } from './icons';
+import Img from './Img';
 
 export const WEB = (n: string) => `/assets/web/${n}.jpg`;
 
@@ -10,7 +11,7 @@ export function PageHero({ img, crumb, title, text, n, children, pos }: {
 }) {
   return (
     <header className="pg-hero" id="top">
-      <img className="ph" src={img} alt="" style={pos ? { objectPosition: pos } : undefined} />
+      <Img className="ph" src={img} alt="" priority style={pos ? { objectPosition: pos } : undefined} />
       <div className="hc">
         <div className="crumb"><Link to="/">Home</Link><i></i><span>{crumb}</span></div>
         <h1 className="T">{title}</h1>
@@ -34,7 +35,7 @@ export function Cards({ items, cols = 4 }: { items: { t: string; p?: string; li?
   return (
     <div className={'pg-cards' + (cols !== 4 ? ' c' + cols : '')}>
       {items.map((c, i) => (
-        <div className="pg-card rv" key={c.t}><span>{c.n ?? String(i + 1).padStart(2, '0')}</span><h4>{c.t}</h4>{c.p && <p>{c.p}</p>}{c.li && <ul>{c.li.map(l => <li key={l}>{l}</li>)}</ul>}</div>
+        <div className="pg-card rv" key={c.t}><span>{c.n ?? String(i + 1).padStart(2, '0')}</span><h3>{c.t}</h3>{c.p && <p>{c.p}</p>}{c.li && <ul>{c.li.map(l => <li key={l}>{l}</li>)}</ul>}</div>
       ))}
     </div>
   );
@@ -43,7 +44,7 @@ export function Cards({ items, cols = 4 }: { items: { t: string; p?: string; li?
 export function Split({ img, alt = '', num, title, children, rev, dark }: { img: string; alt?: string; num: string; title: ReactNode; children: ReactNode; rev?: boolean; dark?: boolean }) {
   return (
     <section className={'pg-split' + (rev ? ' rev' : '') + (dark ? ' dark' : '')}>
-      <div className="pg-si"><img className="ph par" src={img} alt={alt} /></div>
+      <div className="pg-si"><Img className="ph par" src={img} alt={alt} sizes="(max-width: 900px) 100vw, 50vw" /></div>
       <div className="pg-st rv"><span className="num">{num}</span><h2 className="T">{title}</h2>{children}</div>
     </section>
   );
@@ -60,7 +61,7 @@ export function Steps({ items }: { items: [string, string][] }) {
 export function Cta({ img, title, text }: { img: string; title: ReactNode; text: string }) {
   return (
     <section className="pg-cta">
-      <img className="ph" src={img} alt="" />
+      <Img className="ph" src={img} alt="" />
       <div className="in rv">
         <div><h2 className="T">{title}</h2><p>{text}</p></div>
         <div className="row"><a href="#book" className="bt r">Book a wash</a><a href={LINKS.whatsapp} target="_blank" rel="noopener" className="bt wab"><WaIcon />WhatsApp us</a><Link to="/locations" className="bt w">Find a store</Link></div>

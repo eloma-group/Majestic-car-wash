@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react';
 import { FAQS, HOME_BLOG, IMGS, LINKS, REVIEWS } from '../data/site';
 import { Arrow, ArrowL, GOOGLE_PATH, Shield, TRUSTPILOT_PATH } from '../components/icons';
+import { Link } from 'react-router-dom';
 import { useSite } from '../SiteContext';
+import Img from '../components/Img';
 
 export function About() {
   return (
@@ -16,9 +18,9 @@ export function About() {
           <a href="#packages" className="lnk">Explore packages <i></i></a>
         </div>
         <div className="pics">
-          <div className="p1 rv"><img className="ph par" src={IMGS.p_wheelwash} alt="Hand washing wheels" /></div>
+          <div className="p1 rv"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph par" src={IMGS.p_wheelwash} alt="Hand washing wheels" /></div>
           <div className="cap2"><span>Wheels &amp; tyres, by hand</span><span>01</span></div>
-          <div className="p2 rv"><img className="ph par" src={IMGS.p_hand} alt="Hand detailing a classic car" /></div>
+          <div className="p2 rv"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph par" src={IMGS.p_hand} alt="Hand detailing a classic car" /></div>
           <div className="cap2" style={{ width: '78%', alignSelf: 'flex-end' }}><span>Detailing</span><span>02</span></div>
         </div>
       </div>
@@ -40,7 +42,7 @@ export function Packages() {
       <div className="acc" id="acc">
         {PANELS.map((p, i) => (
           <div key={i} className={'pn' + (on === i ? ' on' : '')} onMouseEnter={() => { if (matchMedia('(hover:hover)').matches) setOn(i); }} onClick={() => setOn(i)}>
-            <img className="ph" src={p.img} alt="" /><div className="in"><div className="top"><span>{p.n}</span><span>FROM ${p.from}</span></div><h3 className="T v">{p.t}</h3>
+            <Img className="ph" src={p.img} alt="" sizes="(max-width: 900px) 100vw, 60vw" /><div className="in"><div className="top"><span>{p.n}</span><span>FROM ${p.from}</span></div><h3 className="T v">{p.t}</h3>
               <div className="body"><h4 className="T">{p.t}</h4><p>{p.p}</p><ul>{p.li.map(l => <li key={l}>{l}</li>)}</ul><div className="from">From<b>${p.from}</b></div></div></div>
           </div>
         ))}
@@ -53,7 +55,7 @@ export function Ceramic() {
   const { pickService } = useSite();
   return (
     <section className="gtq-s" id="ceramic">
-      <div className="gq-im"><img className="ph" src={IMGS.p_bmw} alt="Gloss finish after ceramic coating" /><div className="gq-badge"><Shield /><div><b>Gtechniq</b><span>Registered partner<br />&amp; accredited technicians</span></div></div></div>
+      <div className="gq-im"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph" src={IMGS.p_bmw} alt="Gloss finish after ceramic coating" /><div className="gq-badge"><Shield /><div><b>Gtechniq</b><span>Registered partner<br />&amp; accredited technicians</span></div></div></div>
       <div className="gq-tx rv">
         <span className="num">Ceramic coating</span>
         <h2 className="T">Gtechniq<br /><b>accredited</b></h2>
@@ -89,9 +91,9 @@ export function Reviews({ extra }: { extra?: { q: string; who: string; av: strin
     <section className="sec rvs" id="reviews">
       <div className="hd"><div><span className="num">04 — Reviews</span><h2 className="T">What drivers<br /><b>say</b></h2></div><p>A few words from our customers. Had a great wash? Leave us a review on Google or Trustpilot. We'd love to hear from you.</p></div>
       <div className="rsum">
-        <div className="rs g rv"><div className="lg"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d={GOOGLE_PATH} /></svg></div><div><h4>Google Reviews</h4><div className="st"><span className="g-stars">★★★★★</span></div><small>Rated by customers across our locations</small></div>
+        <div className="rs g rv"><div className="lg"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d={GOOGLE_PATH} /></svg></div><div><h3>Google Reviews</h3><div className="st"><span className="g-stars">★★★★★</span></div><small>Rated by customers across our locations</small></div>
           <div className="acts"><a className="p" href={LINKS.googleReviews} target="_blank" rel="noopener">Read reviews</a><a href={LINKS.googleWrite} target="_blank" rel="noopener">Write a review</a></div></div>
-        <div className="rs tp rv"><div className="lg"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d={TRUSTPILOT_PATH} /></svg></div><div><h4>Trustpilot</h4><div className="st"><div className="tp-stars"><i></i><i></i><i></i><i></i><i></i></div></div><small>Independent, verified customer reviews</small></div>
+        <div className="rs tp rv"><div className="lg"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d={TRUSTPILOT_PATH} /></svg></div><div><h3>Trustpilot</h3><div className="st"><div className="tp-stars"><i></i><i></i><i></i><i></i><i></i></div></div><small>Independent, verified customer reviews</small></div>
           <div className="acts"><a className="p" href={LINKS.trustpilot} target="_blank" rel="noopener">Read reviews</a><a href={LINKS.trustpilotWrite} target="_blank" rel="noopener">Write a review</a></div></div>
       </div>
       <div className="rtrack" id="rtrack" ref={rt}>
@@ -109,10 +111,10 @@ export function HowItWorks() {
     <section className="sec">
       <div className="hd"><div><span className="num">05 — How it works</span><h2 className="T">Simple as<br /><b>one, two, three</b>, four</h2></div><p>Washes take 20–30 minutes. Detailing takes 1–3 hours, so book ahead and go do your shopping.</p></div>
       <div className="tl">
-        <div className="ts rv"><span>STEP 01</span><h4>Pick a day</h4><p>Walk in any day from 8am, or book ahead for detailing.</p></div>
-        <div className="ts rv"><span>STEP 02</span><h4>Choose a package</h4><p>From a $35 Express to a full Showroom detail.</p></div>
-        <div className="ts rv"><span>STEP 03</span><h4>Hand over the keys</h4><p>Our technicians take it from here while you get on with your day.</p></div>
-        <div className="ts rv"><span>STEP 04</span><h4>Drive away gleaming</h4><p>Come back to a car that looks, feels and smells brand new.</p></div>
+        <div className="ts rv"><span>STEP 01</span><h3>Pick a day</h3><p>Walk in any day from 8am, or book ahead for detailing.</p></div>
+        <div className="ts rv"><span>STEP 02</span><h3>Choose a package</h3><p>From a $35 Express to a full Showroom detail.</p></div>
+        <div className="ts rv"><span>STEP 03</span><h3>Hand over the keys</h3><p>Our technicians take it from here while you get on with your day.</p></div>
+        <div className="ts rv"><span>STEP 04</span><h3>Drive away gleaming</h3><p>Come back to a car that looks, feels and smells brand new.</p></div>
       </div>
     </section>
   );
@@ -121,7 +123,7 @@ export function HowItWorks() {
 export function Membership() {
   return (
     <section className="mem">
-      <div className="im"><img className="ph" src={IMGS.p_interior} alt="Clean leather interior" /></div>
+      <div className="im"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph" src={IMGS.p_interior} alt="Clean leather interior" /></div>
       <div className="tx rv">
         <span className="num">07 — Membership</span>
         <h2 className="T">Majestic<br /><b>Unlimited</b></h2>
@@ -139,10 +141,10 @@ export function Blog() {
       <div className="hd"><div><span className="num">10 — Car care tips</span><h2 className="T">From the<br /><b>blog</b></h2></div><p>Advice from our team on keeping your car looking its best between visits.</p></div>
       <div className="blog">
         {HOME_BLOG.map(b => (
-          <a key={b.href} className="bc rv" href={b.href} target="_blank" rel="noopener"><div className="bi"><img className="ph" src={IMGS[b.img]} alt="" /></div><span className="bt2">{b.cat}</span><h4>{b.title}</h4><span className="lnk">Read article <i></i></span></a>
+          <Link key={b.href} className="bc rv" to={b.href}><div className="bi"><Img className="ph" src={IMGS[b.img]} alt="" sizes="(max-width: 900px) 100vw, 33vw" /></div><span className="bt2">{b.cat}</span><h3>{b.title}</h3><span className="lnk">Read article <i></i></span></Link>
         ))}
       </div>
-      <div style={{ marginTop: 44 }}><a className="bt d" href="https://www.majestic1carwash.com/blogs/" target="_blank" rel="noopener">View all articles</a></div>
+      <div style={{ marginTop: 44 }}><Link className="bt d" to="/blog">View all articles</Link></div>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import Gallery from '../sections/Gallery';
 import { HowItWorks } from '../sections/Simple';
 import { Cta, Head, PageHero, WEB } from '../components/PageParts';
 import { IMGS } from '../data/site';
+import Img from '../components/Img';
 
 const MOSAIC: [string, string, string][] = [
   [WEB('work-hero'), 'Snow foam pre-wash', 'm1'],
@@ -28,7 +29,7 @@ export default function OurWorkPage() {
         <Head num="Up close" title={<>The details<br />that <b>matter</b></>} text="Wheels, glass, trim and paint. Hover over a photo to see what's happening." />
         <div className="mos">
           {MOSAIC.map(([src, cap, cls]) => (
-            <figure key={cap} className={cls + ' rv'}><img src={src} alt={cap} /><figcaption>{cap}</figcaption></figure>
+            <figure key={cap} className={cls + ' rv'}><Img src={src} alt={cap} sizes="(max-width: 900px) 100vw, 50vw" /><figcaption>{cap}</figcaption></figure>
           ))}
         </div>
       </section>
@@ -36,9 +37,9 @@ export default function OurWorkPage() {
       <section className="sec">
         <Head num="Signature finishes" title={<>Before you<br /><b>drive away</b></>} />
         <div className="ba2-g ba3">
-          <figure className="rv"><img className="ph" src={IMGS.p_steam} alt="Interior steam cleaning" /><figcaption className="a">Interior</figcaption></figure>
-          <figure className="rv"><img className="ph" src={IMGS.p_hand} alt="Hand detailing paintwork" /><figcaption className="a">Paint</figcaption></figure>
-          <figure className="rv"><img className="ph" src={IMGS.p_wheelwash} alt="Hand washing wheels" /><figcaption className="a">Wheels</figcaption></figure>
+          <figure className="rv"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph" src={IMGS.p_steam} alt="Interior steam cleaning" /><figcaption className="a">Interior</figcaption></figure>
+          <figure className="rv"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph" src={IMGS.p_hand} alt="Hand detailing paintwork" /><figcaption className="a">Paint</figcaption></figure>
+          <figure className="rv"><Img sizes="(max-width: 900px) 100vw, 50vw" className="ph" src={IMGS.p_wheelwash} alt="Hand washing wheels" /><figcaption className="a">Wheels</figcaption></figure>
         </div>
       </section>
       <HowItWorks />

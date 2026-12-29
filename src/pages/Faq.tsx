@@ -12,7 +12,7 @@ export default function FaqPage() {
       <section className="sec" id="faq">
         {GROUPS.map(([a, b, items], gi) => (
           <div className="faq-g" key={a + b}>
-            <div><span className="num">{String(gi + 1).padStart(2, '0')} — Topic</span><h3 className="T">{a}<br /><b>{b}</b></h3></div>
+            <div><span className="num">{String(gi + 1).padStart(2, '0')} — Topic</span><h2 className="T">{a}<br /><b>{b}</b></h2></div>
             <div className="faq">
               {items.map(([q, ans], i) => (
                 <details key={q} open={gi === 0 && i === 0}><summary><div><span>{String(i + 1).padStart(2, '0')}</span>{q}</div></summary><p>{ans}</p></details>

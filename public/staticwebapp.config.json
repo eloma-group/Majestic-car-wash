@@ -1,9 +1,27 @@
 {
   "routes": [
     {
-      "route": "/assets/*",
+      "route": "/assets/orig/*",
       "headers": {
         "Cache-Control": "public, max-age=2592000"
+      }
+    },
+    {
+      "route": "/assets/web/*",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000"
+      }
+    },
+    {
+      "route": "/assets/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/favicon.ico",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
       }
     }
   ],

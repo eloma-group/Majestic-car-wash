@@ -4,6 +4,7 @@ import { IWASH_MENU, IWASH_SITES, LATE_THURSDAY, auPhone, type IwashService } fr
 import { WaIcon } from '../components/icons';
 import { getTracking } from '../lib/tracking';
 import { useSite, type BookingState } from '../SiteContext';
+import Img from '../components/Img';
 
 const fmtD = (d: Date) => d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -159,11 +160,11 @@ function BookingBody({ modal }: { modal?: boolean }) {
 
   const step = B.step;
   const pane = (n: number) => 'bk-pane' + (step === n ? ' on' : '');
-  const field = (k: 'fName' | 'fPhone' | 'fEmail' | 'fRego' | 'fNotes') => ({ id: I(k), value: B[k], onChange: (e: { target: { value: string } }) => setB({ [k]: e.target.value }) });
+  const field = (k: 'fName' | 'fPhone' | 'fEmail' | 'fRego' | 'fNotes', label: string) => ({ id: I(k), 'aria-label': label, value: B[k], onChange: (e: { target: { value: string } }) => setB({ [k]: e.target.value }) });
 
   return (
     <section className="book" id={I('book')}>
-      <div className="im"><img className="ph" src={IMGS.p_bmw} alt="" /><div className="q"><span className="num" style={{ color: '#fff' }}>09 — Book online</span><h2 className="T">Ready<br />to <b>shine?</b></h2><p className="bk-side">Pick your service, choose a day and time, and you're booked. Walk-ins are always welcome for washes.</p></div></div>
+      <div className="im"><Img className="ph" src={IMGS.p_bmw} alt="" sizes="(max-width: 900px) 100vw, 50vw" /><div className="q"><span className="num" style={{ color: '#fff' }}>09 — Book online</span><h2 className="T">Ready<br />to <b>shine?</b></h2><p className="bk-side">Pick your service, choose a day and time, and you're booked. Walk-ins are always welcome for washes.</p></div></div>
       <div className="bk" id={I('bk')}>
         <ol className="bk-steps" id={I('bkSteps')}>
           {['Service', 'Date & time', 'Your details', 'Confirm'].map((t, i) => (
@@ -174,7 +175,7 @@ function BookingBody({ modal }: { modal?: boolean }) {
         <div className={pane(1)} data-step="1">
           <h3 className="T">Choose your service</h3>
           <div className="bk-lbl">Location</div>
-          <select className="bk-sel" id={I('bkLoc')} value={B.loc} onChange={e => setBookLoc(e.target.value)}>
+          <select className="bk-sel" id={I('bkLoc')} aria-label="Location" value={B.loc} onChange={e => setBookLoc(e.target.value)}>
             <option value="">Select a location</option>
             {IWASH_SITES.map(l => <option key={l} value={l}>{l}</option>)}
           </select>
@@ -218,9 +219,9 @@ function BookingBody({ modal }: { modal?: boolean }) {
 
         <div className={pane(3)} data-step="3">
           <h3 className="T">Your details</h3>
-          <div className="two"><div className="fl"><label>Full name</label><input {...field('fName')} autoComplete="name" /></div><div className="fl"><label>Mobile</label><input {...field('fPhone')} type="tel" autoComplete="tel" /></div></div>
-          <div className="two"><div className="fl"><label>Email</label><input {...field('fEmail')} type="email" autoComplete="email" /></div><div className="fl"><label>Vehicle rego</label><input {...field('fRego')} autoComplete="off" style={{ textTransform: 'uppercase', letterSpacing: '.08em' }} /></div></div>
-          <div className="fl"><label>Notes (optional)</label><input {...field('fNotes')} maxLength={300} /></div>
+          <div className="two"><div className="fl"><label>Full name</label><input {...field('fName', 'Full name')} autoComplete="name" /></div><div className="fl"><label>Mobile</label><input {...field('fPhone', 'Mobile')} type="tel" autoComplete="tel" /></div></div>
+          <div className="two"><div className="fl"><label>Email</label><input {...field('fEmail', 'Email')} type="email" autoComplete="email" /></div><div className="fl"><label>Vehicle rego</label><input {...field('fRego', 'Vehicle rego')} autoComplete="off" style={{ textTransform: 'uppercase', letterSpacing: '.08em' }} /></div></div>
+          <div className="fl"><label>Notes (optional)</label><input {...field('fNotes', 'Notes (optional)')} maxLength={300} /></div>
           <input ref={hp} name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
           <div className="bk-foot"><button className="bk-back" onClick={() => next(2)}>← Back</button><span className="bk-err" id={I('err3')}>{errs.err3}</span><button className="bt r" onClick={() => next(4)}>Review booking</button></div>
         </div>

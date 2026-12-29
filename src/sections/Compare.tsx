@@ -4,11 +4,11 @@ import { VEHICLES, type Service } from '../data/site';
 import { useSite } from '../SiteContext';
 
 function CellView({ v }: { v: Cell }) {
-  if (v === 1) return <i className="ck" aria-label="Included"></i>;
+  if (v === 1) return <i className="ck" role="img" aria-label="Included"></i>;
   if (!v) return <span className="no">—</span>;
   if (v[0] === 3) return <span style={{ fontSize: 13 }}>{v[1]}</span>;
-  if (v[0] === 4) return <><i className="pt" aria-label="Partial"></i><span className="nt">{v[1]}</span></>;
-  return <><i className="ck" aria-label="Included"></i><span className="nt">{v[1]}</span></>;
+  if (v[0] === 4) return <><i className="pt" role="img" aria-label="Partial"></i><span className="nt">{v[1]}</span></>;
+  return <><i className="ck" role="img" aria-label="Included"></i><span className="nt">{v[1]}</span></>;
 }
 
 const S = SERVICES;
@@ -86,7 +86,7 @@ export default function Compare() {
           <label className="cm-diff"><input type="checkbox" checked={diff} onChange={e => setDiff(e.target.checked)} />Show differences only</label>
           {mrows.map(([g, rs]) => (
             <div className="cm-grp" key={g}>
-              <h6>{g}</h6>
+              <h3>{g}</h3>
               {rs.map(([lab, vals]) => (
                 !vals[a] && !vals[b]
                   ? <div className="cm-row none" key={lab}><span className="cm-l">{lab}</span><span className="cm-x">Not in either</span></div>

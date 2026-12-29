@@ -139,10 +139,10 @@ export const FAQS: [string, string][] = [
 export type ImgKey = keyof typeof IMGS;
 export interface HomeBlogCard { href: string; img: ImgKey; cat: string; title: string }
 export const HOME_BLOG: HomeBlogCard[] = [
-  { href: 'https://www.majestic1carwash.com/car-wash-near-me/', img: 'p_foam', cat: 'Guide', title: 'Car Wash Near Me: The Complete Guide to Finding the Best Wash for Your Car' },
-  { href: 'https://www.majestic1carwash.com/what-does-a-full-car-detail-actually-include/', img: 'p_interior', cat: 'Detailing', title: 'What Does a Full Car Detail Actually Include?' },
-  { href: 'https://www.majestic1carwash.com/how-to-remove-scratches-from-car-paint-without-making-it-worse/', img: 'p_hand', cat: 'Paint care', title: 'How to Remove Scratches from Car Paint (Without Making It Worse)' },
-  { href: 'https://www.majestic1carwash.com/paint-restoration-services-in-australia/', img: 'p_bmw', cat: 'Paint care', title: 'Paint Restoration Services: The Complete Guide' },
-  { href: 'https://www.majestic1carwash.com/autumn-car-care-dealing-with-leaves-sap-and-falling-debris/', img: 'p_rinse', cat: 'Seasonal', title: 'Autumn Car Care: Dealing with Leaves, Sap and Falling Debris' },
-  { href: 'https://www.majestic1carwash.com/car-wash-goulburn-square-local-guide-prices/', img: 'p_wheelwash', cat: 'Local guide', title: 'Car Wash Goulburn Square: Local Guide & Prices' },
+  { href: '/blog/car-wash-near-me', img: 'p_foam', cat: 'Guide', title: 'Car Wash Near Me: The Complete Guide to Finding the Best Wash for Your Car' },
+  { href: '/blog/what-does-a-full-car-detail-include', img: 'p_interior', cat: 'Detailing', title: 'What Does a Full Car Detail Actually Include?' },
+  { href: '/blog/how-to-remove-scratches-from-car-paint', img: 'p_hand', cat: 'Paint care', title: 'How to Remove Scratches from Car Paint (Without Making It Worse)' },
+  { href: '/blog/paint-restoration-guide', img: 'p_bmw', cat: 'Paint care', title: 'Paint Restoration Services: The Complete Guide' },
+  { href: '/blog/autumn-car-care', img: 'p_rinse', cat: 'Seasonal', title: 'Autumn Car Care: Dealing with Leaves, Sap and Falling Debris' },
+  { href: '/blog/car-wash-goulburn-square', img: 'p_wheelwash', cat: 'Local guide', title: 'Car Wash Goulburn Square: Local Guide & Prices' },
 ];

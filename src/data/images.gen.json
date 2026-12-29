@@ -1,0 +1,1078 @@
+{
+ "/assets/orig/craigieburn-sign.jpg": {
+  "w": 2200,
+  "h": 1129,
+  "v": [
+   [
+    480,
+    "/assets/img/craigieburn-sign-f48cd529-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/craigieburn-sign-f48cd529-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/craigieburn-sign-f48cd529-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/craigieburn-sign-f48cd529-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/craigieburn-store.jpg": {
+  "w": 1600,
+  "h": 528,
+  "v": [
+   [
+    480,
+    "/assets/img/craigieburn-store-db8eec50-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/craigieburn-store-db8eec50-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/craigieburn-store-db8eec50-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/craigieburn-store-db8eec50-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/engine-after.jpg": {
+  "w": 600,
+  "h": 688,
+  "v": [
+   [
+    480,
+    "/assets/img/engine-after-a6ced78d-480.webp"
+   ],
+   [
+    600,
+    "/assets/img/engine-after-a6ced78d-600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/engine-before.jpg": {
+  "w": 600,
+  "h": 802,
+  "v": [
+   [
+    480,
+    "/assets/img/engine-before-319bc91e-480.webp"
+   ],
+   [
+    600,
+    "/assets/img/engine-before-319bc91e-600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/logo.png": {
+  "w": 890,
+  "h": 260,
+  "v": [
+   [
+    480,
+    "/assets/img/logo-931c4e0a-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/logo-931c4e0a-800.webp"
+   ],
+   [
+    890,
+    "/assets/img/logo-931c4e0a-890.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_bmw.jpg": {
+  "w": 1700,
+  "h": 955,
+  "v": [
+   [
+    480,
+    "/assets/img/p_bmw-1b49114e-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_bmw-1b49114e-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_bmw-1b49114e-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_bmw-1b49114e-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_foam.jpg": {
+  "w": 1700,
+  "h": 1133,
+  "v": [
+   [
+    480,
+    "/assets/img/p_foam-40eb15ef-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_foam-40eb15ef-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_foam-40eb15ef-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_foam-40eb15ef-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_hand.jpg": {
+  "w": 1700,
+  "h": 1133,
+  "v": [
+   [
+    480,
+    "/assets/img/p_hand-e003e69d-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_hand-e003e69d-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_hand-e003e69d-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_hand-e003e69d-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_interior.jpg": {
+  "w": 1700,
+  "h": 956,
+  "v": [
+   [
+    480,
+    "/assets/img/p_interior-f6082dfd-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_interior-f6082dfd-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_interior-f6082dfd-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_interior-f6082dfd-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_rinse.jpg": {
+  "w": 1700,
+  "h": 1133,
+  "v": [
+   [
+    480,
+    "/assets/img/p_rinse-ae6ebf4b-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_rinse-ae6ebf4b-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_rinse-ae6ebf4b-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_rinse-ae6ebf4b-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_steam.jpg": {
+  "w": 1700,
+  "h": 1135,
+  "v": [
+   [
+    480,
+    "/assets/img/p_steam-4b927af9-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_steam-4b927af9-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_steam-4b927af9-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_steam-4b927af9-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/p_wheelwash.jpg": {
+  "w": 1700,
+  "h": 1133,
+  "v": [
+   [
+    480,
+    "/assets/img/p_wheelwash-5e5f07be-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/p_wheelwash-5e5f07be-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/p_wheelwash-5e5f07be-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/p_wheelwash-5e5f07be-1600.webp"
+   ]
+  ]
+ },
+ "/assets/orig/poster-engineclean.jpg": {
+  "w": 450,
+  "h": 600,
+  "v": [
+   [
+    450,
+    "/assets/img/poster-engineclean-31c77517-450.webp"
+   ]
+  ]
+ },
+ "/assets/orig/poster-enginefoam.jpg": {
+  "w": 450,
+  "h": 600,
+  "v": [
+   [
+    450,
+    "/assets/img/poster-enginefoam-0750b123-450.webp"
+   ]
+  ]
+ },
+ "/assets/orig/poster-foam.jpg": {
+  "w": 450,
+  "h": 600,
+  "v": [
+   [
+    450,
+    "/assets/img/poster-foam-ca699aa5-450.webp"
+   ]
+  ]
+ },
+ "/assets/orig/poster-wheels.jpg": {
+  "w": 450,
+  "h": 600,
+  "v": [
+   [
+    450,
+    "/assets/img/poster-wheels-cc5e111c-450.webp"
+   ]
+  ]
+ },
+ "/assets/web/about-eco.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/about-eco-d8adfd88-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/about-eco-d8adfd88-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/about-eco-d8adfd88-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/about-eco-d8adfd88-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/about-hero.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/about-hero-b9090913-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/about-hero-b9090913-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/about-hero-b9090913-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/about-hero-b9090913-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/about-team.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/about-team-cb109ce5-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/about-team-cb109ce5-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/about-team-cb109ce5-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/about-team-cb109ce5-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-1.jpg": {
+  "w": 2000,
+  "h": 1334,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-1-37124bab-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-1-37124bab-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-1-37124bab-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-1-37124bab-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-10.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-10-60d31270-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-10-60d31270-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-10-60d31270-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-10-60d31270-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-11.jpg": {
+  "w": 2000,
+  "h": 1500,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-11-0c0625e2-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-11-0c0625e2-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-11-0c0625e2-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-11-0c0625e2-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-12.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-12-e31cec96-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-12-e31cec96-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-12-e31cec96-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-12-e31cec96-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-2.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-2-9e3d6e19-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-2-9e3d6e19-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-2-9e3d6e19-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-2-9e3d6e19-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-3.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-3-e77e9987-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-3-e77e9987-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-3-e77e9987-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-3-e77e9987-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-4.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-4-f54e0c8e-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-4-f54e0c8e-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-4-f54e0c8e-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-4-f54e0c8e-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-5.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-5-3a69a3be-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-5-3a69a3be-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-5-3a69a3be-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-5-3a69a3be-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-6.jpg": {
+  "w": 2000,
+  "h": 1125,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-6-844b8580-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-6-844b8580-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-6-844b8580-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-6-844b8580-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-7.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-7-3dc751ac-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-7-3dc751ac-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-7-3dc751ac-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-7-3dc751ac-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-8.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-8-9d8ee2af-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-8-9d8ee2af-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-8-9d8ee2af-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-8-9d8ee2af-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-9.jpg": {
+  "w": 2000,
+  "h": 1124,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-9-8803ffef-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-9-8803ffef-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-9-8803ffef-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-9-8803ffef-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/blog-hero.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/blog-hero-b3a4ee59-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/blog-hero-b3a4ee59-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/blog-hero-b3a4ee59-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/blog-hero-b3a4ee59-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/ceramic-beading.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/ceramic-beading-c8d740c5-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/ceramic-beading-c8d740c5-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/ceramic-beading-c8d740c5-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/ceramic-beading-c8d740c5-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/ceramic-hero.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/ceramic-hero-1ddb47e3-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/ceramic-hero-1ddb47e3-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/ceramic-hero-1ddb47e3-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/ceramic-hero-1ddb47e3-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/ceramic-polish.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/ceramic-polish-eff46b0b-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/ceramic-polish-eff46b0b-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/ceramic-polish-eff46b0b-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/ceramic-polish-eff46b0b-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/ceramic-wheels.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/ceramic-wheels-cc73e729-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/ceramic-wheels-cc73e729-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/ceramic-wheels-cc73e729-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/ceramic-wheels-cc73e729-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/compare-hero.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/compare-hero-98952808-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/compare-hero-98952808-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/compare-hero-98952808-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/compare-hero-98952808-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/faq-hero.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/faq-hero-64020604-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/faq-hero-64020604-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/faq-hero-64020604-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/faq-hero-64020604-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/locations-hero.jpg": {
+  "w": 2000,
+  "h": 1077,
+  "v": [
+   [
+    480,
+    "/assets/img/locations-hero-7e903c42-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/locations-hero-7e903c42-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/locations-hero-7e903c42-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/locations-hero-7e903c42-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/packages-hero.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/packages-hero-aa24af62-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/packages-hero-aa24af62-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/packages-hero-aa24af62-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/packages-hero-aa24af62-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/packages-refresh.jpg": {
+  "w": 2000,
+  "h": 1124,
+  "v": [
+   [
+    480,
+    "/assets/img/packages-refresh-a2bebcef-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/packages-refresh-a2bebcef-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/packages-refresh-a2bebcef-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/packages-refresh-a2bebcef-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/packages-restore.jpg": {
+  "w": 2000,
+  "h": 873,
+  "v": [
+   [
+    480,
+    "/assets/img/packages-restore-485c980e-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/packages-restore-485c980e-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/packages-restore-485c980e-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/packages-restore-485c980e-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/packages-wash.jpg": {
+  "w": 2000,
+  "h": 1333,
+  "v": [
+   [
+    480,
+    "/assets/img/packages-wash-eb9a8506-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/packages-wash-eb9a8506-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/packages-wash-eb9a8506-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/packages-wash-eb9a8506-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/prices-hero.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/prices-hero-f4e3c2b8-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/prices-hero-f4e3c2b8-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/prices-hero-f4e3c2b8-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/prices-hero-f4e3c2b8-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/reviews-hero.jpg": {
+  "w": 2000,
+  "h": 1125,
+  "v": [
+   [
+    480,
+    "/assets/img/reviews-hero-f94d6623-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/reviews-hero-f94d6623-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/reviews-hero-f94d6623-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/reviews-hero-f94d6623-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-1.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/work-1-979b7cff-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-1-979b7cff-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-1-979b7cff-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-1-979b7cff-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-2.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/work-2-3dc751ac-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-2-3dc751ac-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-2-3dc751ac-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-2-3dc751ac-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-3.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/work-3-7ad90bf1-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-3-7ad90bf1-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-3-7ad90bf1-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-3-7ad90bf1-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-4.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/work-4-341d18b7-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-4-341d18b7-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-4-341d18b7-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-4-341d18b7-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-5.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/work-5-bdc70bcd-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-5-bdc70bcd-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-5-bdc70bcd-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-5-bdc70bcd-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-6.jpg": {
+  "w": 2000,
+  "h": 1126,
+  "v": [
+   [
+    480,
+    "/assets/img/work-6-76f9ec90-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-6-76f9ec90-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-6-76f9ec90-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-6-76f9ec90-1600.webp"
+   ]
+  ]
+ },
+ "/assets/web/work-hero.jpg": {
+  "w": 2000,
+  "h": 1300,
+  "v": [
+   [
+    480,
+    "/assets/img/work-hero-347ce38a-480.webp"
+   ],
+   [
+    800,
+    "/assets/img/work-hero-347ce38a-800.webp"
+   ],
+   [
+    1200,
+    "/assets/img/work-hero-347ce38a-1200.webp"
+   ],
+   [
+    1600,
+    "/assets/img/work-hero-347ce38a-1600.webp"
+   ]
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { IMGS, VIDEOS } from '../data/site';
+import Img, { imgAt } from '../components/Img';
 
 const REELS: [keyof typeof VIDEOS, string][] = [
   ['foam', 'Snow foam pre-wash'],
@@ -22,7 +23,12 @@ export function Reel({ k, cap, n }: { k: keyof typeof VIDEOS; cap: string; n: nu
       } else el.pause();
     }), { threshold: 0.35 });
     io.observe(el);
-    return () => io.disconnect();
+    // poster image only loads once the reel is getting close to the screen
+    const near = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { el.poster = imgAt(VIDEOS[k].poster, 450); near.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    near.observe(el);
+    return () => { io.disconnect(); near.disconnect(); };
   }, [k]);
   const toggle = () => {
     const el = v.current!;
@@ -31,7 +37,7 @@ export function Reel({ k, cap, n }: { k: keyof typeof VIDEOS; cap: string; n: nu
   };
   return (
     <figure className="reel rv" onClick={toggle}>
-      <video ref={v} muted loop playsInline preload="none" poster={VIDEOS[k].poster} suppressHydrationWarning></video>
+      <video ref={v} muted loop playsInline preload="none" suppressHydrationWarning></video>
       <figcaption><span>{String(n).padStart(2, '0')}</span>{cap}</figcaption>
       <span className="pz"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg></span>
     </figure>
@@ -48,8 +54,8 @@ export default function Gallery() {
       <div className="ba2 rv">
         <div className="ba2-h"><h3 className="T">Engine bay <b>detail</b></h3><p>Same Ranger, before and after. Degreased, foamed, hand-cleaned and dressed.</p></div>
         <div className="ba2-g">
-          <figure><img src={IMGS.engineBefore} alt="Dirty engine bay before cleaning" className="ph" /><figcaption className="b">Before</figcaption></figure>
-          <figure><img src={IMGS.engineAfter} alt="Clean engine bay after detailing" className="ph" /><figcaption className="a">After</figcaption></figure>
+          <figure><Img sizes="(max-width: 1000px) 50vw, 30vw" src={IMGS.engineBefore} alt="Dirty engine bay before cleaning" className="ph" /><figcaption className="b">Before</figcaption></figure>
+          <figure><Img sizes="(max-width: 1000px) 50vw, 30vw" src={IMGS.engineAfter} alt="Clean engine bay after detailing" className="ph" /><figcaption className="a">After</figcaption></figure>
         </div>
       </div>
     </section>

@@ -59,7 +59,7 @@ export default function LocationsPage() {
         <Head num="Store guide" title={<>Every store,<br /><b>at a glance</b></>} text="Addresses, hours and a little local knowledge for each of our stores. Public holiday hours may vary, so call ahead." />
         {states.map(st => (
           <div key={st} style={{ marginBottom: 60 }}>
-            <div className="mgrp"><h5 style={{ marginTop: 0, marginBottom: 24 }}>{st === 'NSW' ? 'New South Wales' : st === 'QLD' ? 'Queensland' : 'Victoria'}</h5></div>
+            <div className="mgrp"><h3 style={{ marginTop: 0, marginBottom: 24 }}>{st === 'NSW' ? 'New South Wales' : st === 'QLD' ? 'Queensland' : 'Victoria'}</h3></div>
             <div className="stores">{LOCATIONS.filter(l => l.state === st).map(l => <Store key={l.name} l={l} onMap={showMap} />)}</div>
           </div>
         ))}

@@ -9,9 +9,24 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, ROUTES, getMeta, headTags, titleTag, NOT_FOUND, SITE_URL, PAGES } = await import(pathToFileURL(ssrEntry).href);
+const { render, ROUTES, REDIRECTS, getMeta, headTags, titleTag, NOT_FOUND, SITE_URL, PAGES } = await import(pathToFileURL(ssrEntry).href);
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Inline the (single) stylesheet so the first paint doesn't wait on an extra request
+const CSS_RE = /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/;
+let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const cssLink = CSS_RE.exec(template);
+if (!cssLink) throw new Error('index.html has no stylesheet link to inline');
+const css = fs.readFileSync(path.join(dist, cssLink[1]), 'utf8').replace(/<\/style/gi, '<\\/style');
+template = template.replace(CSS_RE, () => `<style>${css}</style>`);
+// The page is fully prerendered, so the app script (hydration) waits until the page has loaded and
+// painted (3 s at most): the hero image and text paint without competing with the JS download.
+const SCRIPT_RE = /<script type="module" crossorigin src="([^"]+)"><\/script>/;
+const app = SCRIPT_RE.exec(template);
+if (!app) throw new Error('index.html has no module script');
+template = template.replace(SCRIPT_RE, () =>
+  `<script>(function(){var d=0;function go(){if(d)return;d=1;var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='${app[1]}';document.head.appendChild(s)}` +
+  `function later(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}` +
+  `if(document.readyState==='complete')later();else{addEventListener('load',later);setTimeout(go,3000)}})()</script>`);
 const SEO_RE = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 const ROOT = '<div id="root"></div>';
 if (!SEO_RE.test(template)) throw new Error('index.html is missing the <!--seo:start--> ... <!--seo:end--> block');
@@ -49,5 +64,13 @@ write('sitemap.xml',
   '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
+// Azure Static Web Apps: add 301s from the old WordPress URLs ahead of the other routes
+const swaFile = path.join(dist, 'staticwebapp.config.json');
+const swa = JSON.parse(fs.readFileSync(swaFile, 'utf8'));
+const redirects = REDIRECTS.flatMap(([from, to]) =>
+  (from.endsWith('*') ? [from] : [from, from + '/']).map(route => ({ route, redirect: to, statusCode: 301 })));
+swa.routes = [...redirects, ...(swa.routes ?? [])];
+fs.writeFileSync(swaFile, JSON.stringify(swa, null, 2) + '\n');
+
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`prerendered ${count} pages + 404.html, spa.html, sitemap.xml, robots.txt`);
+console.log(`prerendered ${count} pages + 404.html, spa.html, sitemap.xml, robots.txt; inlined ${Math.round(css.length / 1024)} KB CSS; ${redirects.length} redirects`);
