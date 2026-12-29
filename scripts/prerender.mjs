@@ -67,8 +67,10 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml
 // Azure Static Web Apps: add 301s from the old WordPress URLs ahead of the other routes
 const swaFile = path.join(dist, 'staticwebapp.config.json');
 const swa = JSON.parse(fs.readFileSync(swaFile, 'utf8'));
-const redirects = REDIRECTS.flatMap(([from, to]) =>
-  (from.endsWith('*') ? [from] : [from, from + '/']).map(route => ({ route, redirect: to, statusCode: 301 })));
+// (SWA matches "/x" and "/x/" with the same rule, and rejects duplicates)
+const seen = new Set();
+const redirects = REDIRECTS.filter(([from]) => !seen.has(from.toLowerCase()) && seen.add(from.toLowerCase()))
+  .map(([route, redirect]) => ({ route, redirect, statusCode: 301 }));
 swa.routes = [...redirects, ...(swa.routes ?? [])];
 fs.writeFileSync(swaFile, JSON.stringify(swa, null, 2) + '\n');
 
